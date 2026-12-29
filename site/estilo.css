@@ -223,7 +223,7 @@ legend,.campo label{padding:0;margin-bottom:10px;font-weight:600;font-size:16px}
 .baixar{display:grid;grid-template-columns:1.25fr 1fr;gap:0 clamp(24px,5vw,90px);align-items:center}
 .baixar h2{font-size:clamp(42px,6.4vw,96px)}
 .baixar .fantasma{width:min(100%,440px);aspect-ratio:1;justify-self:center;cursor:pointer}
-.chamada .dupla{margin:36px 0 22px}
+.chamada .dupla{margin:36px 0 12px}
 .requisitos{font-size:16px;max-width:32em}.requisitos+.requisitos{margin-top:12px}
 .requisitos button{padding:0;min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:.2em;font-weight:600;cursor:pointer}
 .beta{grid-column:1/-1;justify-self:start;max-width:none;margin-top:32px;padding:18px 26px;border-radius:26px;background:var(--vidro)}.beta+.beta{margin-top:12px}
@@ -285,3 +285,9 @@ dialog h2:focus{outline:0}
 }
 
 .tecla { white-space: nowrap; }
+
+/* A versão fica logo abaixo do botão de baixar: no computador, embaixo da fila; no celular, antes do segundo botão. */
+.texto .versao, .chamada .versao { margin: 0; font-size: 15px; }
+.acoes .versao { flex: 0 0 100%; order: 1; }
+.chamada .versao { margin: 0 0 16px; }
+@media (max-width: 700px) { .acoes .versao { order: 0; margin: -2px 0 6px; } }
