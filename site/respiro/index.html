@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Um respiro com o Boo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9cdf0">
+<style>
+:root{--serifa:ui-serif,"New York","Iowan Old Style",Georgia,serif;--tinta:#1c2142;--papel:#f4f8ff;--vidro:rgb(255 255 255/.5);--fio:rgb(255 255 255/.65)}
+body.escuro{--tinta:#fff4ee;--papel:#2a1a3c;--vidro:rgb(255 255 255/.13);--fio:rgb(255 255 255/.22);background:#33204a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--tinta);background:#cfe6ee;font:19px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+#membrana{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{min-height:100svh;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#boo{display:block;width:min(230px,58vw,32svh);aspect-ratio:1}
+#folego{margin:12px 0 0;min-height:1.5em}
+h1{margin:10px 0 0;font:500 clamp(32px,9vw,44px)/1.08 var(--serifa);letter-spacing:-.02em;text-wrap:balance}
+#texto{margin:12px 0 0;max-width:19em;min-height:3em;text-wrap:balance}
+.acoes{margin-top:28px;width:min(100%,340px);min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.botao{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 24px;border:0;border-radius:30px;font:600 17px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;background:var(--vidro);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--fio)}
+.botao.cheio{background:var(--tinta);color:var(--papel);box-shadow:none;transition:opacity .8s}
+.botao.cheio.espera{opacity:0;pointer-events:none}
+@media(max-height:560px){#boo{width:26svh}#texto{min-height:0}.acoes{margin-top:14px}}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+</style>
+</head>
+<body>
+<canvas id="membrana" aria-hidden="true"></canvas>
+<main>
+  <canvas id="boo" aria-hidden="true"></canvas>
+  <p id="folego">Inspire</p>
+  <h1 id="titulo">Um respiro antes</h1>
+  <p id="texto" role="status">Respire uma vez com o Boo.</p>
+  <div class="acoes">
+    <a class="botao cheio espera" id="continuar" aria-hidden="true" tabindex="-1">Continuar</a>
+    <button class="botao" id="depois" type="button">Deixar para depois</button>
+  </div>
+</main>
+<script>
+/* Teste do iPhone: o Atalhos abre esta página quando a pessoa abre um app escolhido.
+   O Boo e o fundo são os mesmos do site (pagina.js). Não guarda nem envia nada. */
+{
+const $ = s => document.querySelector(s);
+const limita = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+const suave = (a, b, v) => { const u = limita((v - a) / (b - a)); return u * u * (3 - 2 * u); };
+const mistura = (x, y, t) => x.map((v, i) => v + (y[i] - v) * t);
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------- Cores do dia (PaletaDoDia e TonsDoPersonagem) ----------
+const MANHA = [[.56,.78,.96],[.80,.91,.93],[.84,.80,.97]];
+const TARDE = [[.52,.74,.70],[.90,.85,.74],[.62,.68,.88]];
+const NOITE = [[.95,.60,.40],[.64,.36,.54],[.30,.25,.50]];
+const entre = (p, q, t) => p.map((c, i) => mistura(c, q[i], t));
+const clarear = (c, q) => c.map(v => v + (1 - v) * q);
+const css = (c, a = 1) => `rgb(${c.map(v => Math.round(v * 255)).join(' ')}/${a})`;
+const tons = ([a, b, c]) => ({
+  claro: clarear(mistura(b, a, .25), .55), medio: clarear(mistura(a, c, .5), .32),
+  denso: mistura(a, c, .6), tinta: [c[0] * .28, c[1] * .26, c[2] * .30] });
+
+// ---------- Fantasminha ----------
+function contorno(t, folego, w, h, { esticar = 0, olharX = 0, olharY = 0 } = {}) {
+  // A barra dele nunca para; nos tamanhos pequenos ela ondula mais, para o movimento continuar visível
+  const forte = 1.7 - .7 * suave(60, 200, w), PI2 = Math.PI * 2, LAT = 1.12, FUN = .27, VAR = .42, FLU = .05;
+  const cheio = Math.min(w / 2, h / (1 + LAT + FUN * (1 + VAR) + 2 * FLU)) / 1.04;
+  const r0 = cheio * (.88 + .12 * folego), r = r0 * (1 - .08 * esticar), lat = LAT * (1 + .9 * esticar);
+  const flu = FLU * r0 * (.7 * Math.sin(PI2 * t / 4.3) + .3 * Math.sin(PI2 * t / 6.7 + 1));
+  const cx = w / 2, base = h / 2 - r0 * (1 + LAT + FUN) / 2 + flu + r0 * (1 + LAT), cy = base - r * lat;
+  const p = [];
+  for (let k = 0; k <= 10; k++) { const a = Math.PI * (1 + k / 10); p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  for (const f of [1 / 3, 2 / 3, 1]) p.push([cx + r, cy + r * lat * f]);
+  for (let k = 0; k < 3; k++) {
+    const fundo = FUN * (1 + VAR * forte * Math.sin(PI2 * t / 4.6 - k * 1.7));
+    for (const g of [25, 50, 75, 90, 105, 130, 155]) {
+      const a = g * Math.PI / 180, u = (k + (1 - Math.cos(a)) / 2) / 3;
+      const balanco = .055 * forte * Math.sin(PI2 * t / 5.3 - u * 4.8) * Math.sin(Math.PI * u);
+      p.push([cx + r - 2 * r * u + r * balanco, base + r * fundo * Math.sin(a)]);
+    }
+  }
+  p.push([cx - r, base]);
+  for (const f of [2 / 3, 1 / 3]) p.push([cx - r, cy + r * lat * f]);
+  const n = p.length, q = i => p[(i + n) % n], corpo = new Path2D();
+  corpo.moveTo(...p[0]);
+  for (let i = 0; i < n; i++) {
+    const [a, b, c, d] = [q(i - 1), q(i), q(i + 1), q(i + 2)];
+    corpo.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, ...c);
+  }
+  return { corpo, cx: cx + olharX * r * .07, cy: cy + olharY * r * .05, r, base };
+}
+
+function piscada(t) {                       // uma piscada lenta a cada 10 s, em momento sorteado
+  const i = Math.floor(t / 10), s = Math.abs((Math.sin(i * 12.9898 + 4.1414) * 43758.5453) % 1);
+  const u = (t - (i * 10 + 2 + s * 6.8)) / 1.2;
+  if (u <= 0 || u >= 1) return 0;
+  return suave(0, 1, u < .4 ? u / .4 : 1 - (u - .4) / .6);
+}
+const olharDoPiscar = () => -1;
+function bocejo(t) { const u = (t % 9 - 4) / 2.2; return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 2 : 0; }
+function temperar(cor, cansaco, animo) {            // cansado, um pouco sem cor; animado, um fio mais vivo
+  const sat = 1 - .28 * cansaco + .18 * animo, luz = -.05 * cansaco;
+  return Object.fromEntries(Object.entries(cor).map(([n, c]) => { const m = .213 * c[0] + .715 * c[1] + .072 * c[2]; return [n, c.map(v => limita(m + (v - m) * sat + luz))]; }));
+}
+
+function desenhar(f, t, cor) {
+  const cansaco = limita(-(f.energia || 0)), animo = limita(f.energia || 0), sorriso = limita((animo - .55) / .15);
+  if (f.energia) cor = temperar(cor, cansaco, animo);
+  const { tela } = f, dpr = Math.min(devicePixelRatio || 1, 2);
+  const L = tela.clientWidth, A = tela.clientHeight;
+  if (!L || !A) return;
+  if (tela.width !== Math.round(L * dpr) || tela.height !== Math.round(A * dpr)) {
+    tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
+  }
+  const x = f.x ||= tela.getContext('2d');
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.clearRect(0, 0, L, A);
+  const escala = f.escala ?? .86, w = L * escala, h = A * escala;      // folga para o brilho em volta
+  x.translate((L - w) / 2, f.pousado ? A - h * 1.02 : (A - h) / 2);
+  const g = contorno(t, f.folego ?? .5, w, h, { ...f, esticar: (f.esticar || 0) + .1 * animo }), aperto = f.olhar == null ? f.piscar ?? 0 : 0, tombo = (f.inclinar || 0) + 4 * cansaco;
+  if (tombo) { x.translate(w / 2, g.base); x.rotate(tombo * Math.PI / 180); x.translate(-w / 2, -g.base); }
+  if (aperto) { x.translate(w / 2, h); x.scale(1 + .02 * aperto, 1 - .035 * aperto); x.translate(-w / 2, -h); }
+
+  const luz = x.createRadialGradient(w * .38, h * .32, 0, w * .38, h * .32, w * .62);
+  luz.addColorStop(0, css(cor.claro)); luz.addColorStop(1, css(cor.medio));
+  x.save(); x.shadowColor = css(cor.claro, .55); x.shadowBlur = w * .1 * dpr; x.fillStyle = luz; x.fill(g.corpo); x.restore();
+  // Volume e borda luminosa: traços sobrepostos por dentro, no lugar do desfoque (o Safari não tem ctx.filter).
+  x.save(); x.clip(g.corpo); x.lineJoin = 'round';
+  x.strokeStyle = css(cor.denso, .075);
+  for (let i = 1; i <= 10; i++) { x.lineWidth = w * .025 * i; x.stroke(g.corpo); }
+  const fio = x.createLinearGradient(0, 0, w, h);
+  fio.addColorStop(0, 'rgb(255 255 255/.27)'); fio.addColorStop(1, 'rgb(255 255 255/.05)');
+  x.strokeStyle = fio;
+  for (let i = 1; i <= 4; i++) { x.lineWidth = Math.max(w * .013 * i, .6); x.stroke(g.corpo); }
+  x.restore();
+
+  const o = limita(90 / w, 1, 1.6), r = g.r;
+  x.strokeStyle = x.fillStyle = css(cor.tinta); x.lineCap = x.lineJoin = 'round';
+  x.beginPath();
+  // Um olho só para tudo: na piscada a curva achata até virar um traço (e, no lembrete, vira para cima), sem mudar de tamanho nem de grossura
+  const fecha = f.olhar == null ? aperto : 1 + f.olhar, meia = r * .11 * o, queda = r * .035 * o * cansaco;
+  const curva = r * .07 * o * (1 - .7 * cansaco) * (1 - fecha), y = g.cy + r * (.22 + .05 * cansaco) + r * .035 * o * fecha;
+  x.lineWidth = Math.max(r * .055 * o, 1);
+  for (const s of [-1, 1]) { const ex = g.cx + s * r * .30 * Math.min(o, 1.25), q = -s * queda; x.moveTo(ex - meia, y + q); x.quadraticCurveTo(ex, y + curva * 2, ex + meia, y - q); }
+  x.stroke();
+  const solta = 1 - (f.folego ?? .5), boceja = calmo.matches ? 0 : cansaco * bocejo(t), yb = g.cy + r * (.22 + .22 * Math.min(o, 1.25));
+  if (sorriso < 1) {
+    x.globalAlpha = 1 - sorriso; x.beginPath();
+    x.ellipse(g.cx, yb + r * .06 * boceja, r * o * (.055 + .02 * solta + .10 * boceja) / 2, r * o * (.045 + .03 * solta + .17 * boceja) / 2, 0, 0, 7);
+    x.fill();
+  }
+  if (sorriso > 0) {
+    const m = r * .095 * o, y = yb - r * .02;
+    x.globalAlpha = sorriso; x.lineWidth = Math.max(r * .05 * o, 1); x.beginPath(); x.moveTo(g.cx - m, y); x.quadraticCurveTo(g.cx, y + r * .13 * o, g.cx + m, y); x.stroke();
+  }
+  x.globalAlpha = 1;
+}
+
+// ---------- Membrana ----------
+const gl = $('#membrana').getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+let pintar = () => {};
+if (gl) {
+  const FRAG = `precision highp float;
+uniform vec2 tam;uniform float t,folego,noite;uniform vec3 a,b,c;
+float al(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+vec3 campoCor(vec2 q,float t,vec3 a,vec3 b,vec3 c){
+ float x=smoothstep(-.7,.7,q.x+.25*sin(q.y*1.7+t*.05)),y=smoothstep(-.6,.6,q.y+.2*sin(q.x*1.3-t*.04));
+ return mix(mix(a,b,x),c,y*.65);}
+void main(){
+ vec2 pos=vec2(gl_FragCoord.x,tam.y-gl_FragCoord.y);
+ vec2 p=(pos-tam*.5)/min(tam.x,tam.y);
+ vec2 w=p+.035*vec2(sin(p.y*5.+t*.13),sin(p.x*4.-t*.11));
+ float campo=0.;vec2 g=vec2(0.);
+ for(int i=0;i<5;i++){float f=float(i);
+  vec2 ce=vec2(.48*sin(t*(.031+.007*f)+f*1.9),.30*cos(t*(.027+.006*f)+f*2.7));
+  ce*=max(vec2(1.),tam/min(tam.x,tam.y)*.8);
+  float r=(.20+.045*sin(t*.11+f*1.3))*(1.+.10*folego);
+  vec2 d=w-ce;float d2=dot(d,d)+.0004,k=r*r/d2;campo+=k;g+=-2.*k*d/d2;}
+ vec2 n=g/(length(g)+1.);
+ float dentro=smoothstep(.94,1.10,campo),borda=exp(-pow(abs((campo-1.)*5.),2.));
+ vec2 q=p+n*.06*borda;
+ vec3 fora=campoCor(p,t,a,b,c),liq=campoCor(q*.8+vec2(.3,-.2),t+30.,c,a,b);
+ liq=mix(liq,liq*.82+.18*(a+b+c)/3.,.5);
+ vec3 cor=mix(fora,liq,dentro);
+ float luz=clamp(dot(normalize(n+vec2(.0001)),normalize(vec2(-.6,-.8))),0.,1.);
+ cor+=borda*(.06+.14*luz);
+ cor*=mix(.88,1.,smoothstep(.95,.25,length(p)));
+ cor*=mix(vec3(1.),vec3(.58,.40,.66),noite);                       // de noite, mais escura que no app: há texto por cima
+ cor+=(al(floor(pos))-.5)*.022;
+ gl_FragColor=vec4(clamp(cor,0.,1.),1.);}`;
+  const prog = gl.createProgram();
+  for (const [tipo, fonte] of [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, FRAG]]) {
+    const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s); gl.attachShader(prog, s);
+  }
+  gl.linkProgram(prog);
+  if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const p = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+    const u = Object.fromEntries(['tam', 't', 'folego', 'noite', 'a', 'b', 'c'].map(n => [n, gl.getUniformLocation(prog, n)]));
+    pintar = (t, folego, noite, cores) => {
+      const tela = gl.canvas, e = .75, W = Math.round(tela.clientWidth * e), H = Math.round(tela.clientHeight * e);
+      if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; gl.viewport(0, 0, W, H); }
+      gl.uniform2f(u.tam, W, H);
+      gl.uniform1f(u.t, t); gl.uniform1f(u.folego, folego); gl.uniform1f(u.noite, noite);
+      gl.uniform3fv(u.a, cores[0]); gl.uniform3fv(u.b, cores[1]); gl.uniform3fv(u.c, cores[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  } else gl.canvas.hidden = true;
+}
+
+
+// Só endereços desta lista: o que vem no link nunca vira endereço direto
+const APPS = { instagram: ['o Instagram', 'instagram://app'], tiktok: ['o TikTok', 'tiktok://'], youtube: ['o YouTube', 'youtube://'], facebook: ['o Facebook', 'fb://'] };
+const pedido = new URLSearchParams(location.search).get('app');
+const [nome, endereco] = APPS[Object.hasOwn(APPS, pedido || '') ? pedido : 'instagram'];
+const continuar = $('#continuar'), depois = $('#depois'), folego = $('#folego'), titulo = $('#titulo'), texto = $('#texto');
+titulo.textContent = `Um respiro antes d${nome}`; continuar.textContent = `Continuar para ${nome}`; continuar.href = endereco;
+
+const d = new Date(), h = d.getHours() + d.getMinutes() / 60;          // as faixas de PaletaDoDia.swift
+const cores = h < 5 || h >= 18 ? NOITE : h < 6 ? entre(NOITE, MANHA, h - 5) : h < 11 ? MANHA : h < 12 ? entre(MANHA, TARDE, h - 11) : h < 17 ? TARDE : entre(TARDE, NOITE, h - 17);
+const noite = +(h < 5.5 || h >= 17.5); document.body.classList.toggle('escuro', !!noite);
+
+const boo = { tela: $('#boo') }, cor = tons(cores);
+let inicio = performance.now() + 900, pronto = false, encerrado = false;
+const escrever = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+function liberar() {
+  pronto = true; escrever(folego, ''); escrever(texto, 'Ainda quer entrar agora?');
+  continuar.classList.remove('espera'); continuar.removeAttribute('aria-hidden'); continuar.removeAttribute('tabindex');
+}
+depois.addEventListener('click', () => {
+  encerrado = true; escrever(folego, ''); escrever(titulo, 'Boa escolha'); boo.energia = 1;
+  escrever(texto, 'Pode voltar para a tela de início.'); continuar.hidden = depois.hidden = true;
+});
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });   // voltar a uma aba antiga recomeça o respiro
+function quadro(agora) {
+  const t = agora / 1000, s = (agora - inicio) / 1000;
+  if (s >= 10 && !pronto && !encerrado) liberar();
+  const c = Math.max(s, 0) % 10;
+  if (!pronto && !encerrado) escrever(folego, c < 4 ? 'Inspire' : 'Solte devagar');
+  boo.folego = pronto || encerrado ? .5 + .3 * Math.sin((agora - inicio) / 1600) : c < 4 ? suave(0, 4, c) : 1 - suave(4, 10, c);
+  boo.piscar = piscada(t);
+  desenhar(boo, t, cor); pintar(t, boo.folego, noite, cores);
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>
