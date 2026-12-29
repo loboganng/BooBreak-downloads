@@ -481,6 +481,10 @@ $('#copiar').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(location.href.split('#')[0]); e.target.textContent = T.copiado; } catch { e.target.replaceWith(location.href.split('#')[0]); }
 });
 // Baixou: o caminho para o próximo passo aparece junto do botão, sem mexer na rolagem
+// O número da versão vem da última publicada (functions/versao.js). Sem resposta, vale o que está no HTML.
+fetch('/versao').then(r => r.ok ? r.json() : null).then(v => {
+  if (/^\d+(\.\d+)+$/.test(v?.versao)) $$('[data-versao]').forEach(e => { e.textContent = v.versao; });
+}).catch(() => {});
 $$('.dupla .botao').forEach(a => a.addEventListener('click', () => { a.closest('.acoes, .chamada').querySelector('.baixou').hidden = false; }));
 
 // ---------- Menu de sistemas no botão de baixar ----------
