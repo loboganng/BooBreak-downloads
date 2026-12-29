@@ -1,0 +1,14 @@
+.DS_Store
+
+# Segredos, chaves e certificados: nunca vão para o GitHub.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
