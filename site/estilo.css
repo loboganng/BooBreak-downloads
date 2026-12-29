@@ -283,3 +283,5 @@ dialog h2:focus{outline:0}
   html{scroll-behavior:auto}*,::before,::after{transition:none!important}.regua i,.grafico span,.sistemas{animation:none}
   dialog[open]{animation-duration:.01s}
 }
+
+.tecla { white-space: nowrap; }
