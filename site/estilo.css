@@ -49,8 +49,10 @@ textarea{caret-color:currentColor}
 .barra a{text-decoration:none;display:flex;align-items:center;height:44px}
 .barra nav{display:flex;gap:20px;margin-right:auto}
 .marca{font-weight:700;gap:7px}.curto{display:none}
-.icone-da-barra{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;border-radius:8px;background:none;cursor:pointer;font-variant-numeric:tabular-nums}
-.icone-da-barra:hover{background:var(--vidro)}
+.icone-da-barra{display:flex;align-items:center;gap:6px;position:relative;height:32px;flex:none;padding:0 14px 0 11px;border:0;border-radius:16px;background:var(--tinta);color:var(--papel);font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .45s var(--mola)}
+.icone-da-barra::after{content:"";position:absolute;inset:-6px 0}
+.icone-da-barra:hover{transform:scale(1.05)}.icone-da-barra:active{transform:scale(.97)}
+@media(max-width:380px){.barra nav{display:none}}@media(max-width:340px){.barra{gap:6px!important}}
 .barra svg path,.mini-barra svg path{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 .barra svg path+path,.mini-barra svg path+path{stroke-width:1}
 .relogio{font-variant-numeric:tabular-nums}
