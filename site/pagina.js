@@ -213,7 +213,12 @@ void main(){
       gl.uniform1f(u.t, t); gl.uniform1f(u.folego, folego); gl.uniform1f(u.noite, noite);
       gl.uniform3fv(u.a, cores[0]); gl.uniform3fv(u.b, cores[1]); gl.uniform3fv(u.c, cores[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const faixa = Math.round(barra.clientHeight * e);            // a faixa de cima da membrana, no mesmo lugar em que ela está atrás da barra
+      if (fundo.width !== W || fundo.height !== faixa) { fundo.width = W; fundo.height = faixa; }
+      fundoX.drawImage(tela, 0, 0, W, faixa, 0, 0, W, faixa);
     };
+    const barra = $('.barra'), fundo = document.createElement('canvas'), fundoX = fundo.getContext('2d');
+    fundo.setAttribute('aria-hidden', 'true'); barra.prepend(fundo); barra.classList.add('pintada');
   } else gl.canvas.hidden = true;
 }
 
