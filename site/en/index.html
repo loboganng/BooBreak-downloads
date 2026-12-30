@@ -177,11 +177,23 @@
   </div>
 </section>
 
+<section class="humor pet" id="pet" data-hora="16.8">
+  <div class="texto">
+    <h2>Let Boo live on your screen</h2>
+    <p>Turn on pet mode and Boo settles in the corner: it wanders, naps and brings your water, posture and blink reminders. Drag it wherever you like, and move the cursor over it to pet it.</p>
+    <p>Pet mode is off by default. Turn it on under Reminders in the app’s preferences. On Linux, it doesn’t appear yet on GNOME, KDE or Sway with Wayland.</p>
+  </div>
+  <div class="monitor" aria-hidden="true">
+    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <canvas data-fantasma="pet"></canvas>
+  </div>
+</section>
+
 <section class="jeito" id="jeito" data-hora="16.9">
   <div class="ajuste">
     <h2>Make it yours</h2>
     <fieldset><legend>Break colors (they change this page too)</legend><div class="opcao cores"><label><input type="radio" name="cor" value="horario" checked><span>Follow the time of day</span></label><label><input type="radio" name="cor" value="manha"><span>Morning</span></label><label><input type="radio" name="cor" value="tarde"><span>Afternoon</span></label><label><input type="radio" name="cor" value="noite"><span>Night</span></label></div><p class="nota" id="nota-cor">The colors follow your computer’s clock and shift gradually through the day.</p></fieldset>
-    <fieldset><legend>Rhythm: how often it calls you</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Gentle</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Balanced</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Frequent</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
+    <fieldset><legend>Rhythm: how often it calls you</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Gentle</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Balanced</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Frequent</span></label><label><input type="radio" name="ritmo" value="foco25"><span>25-minute focus</span></label><label><input type="radio" name="ritmo" value="pomodoro"><span>Classic Pomodoro</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
     <div class="campo"><label for="sugestao">Your own suggestion for the break</label><input id="sugestao" type="text" maxlength="32" autocomplete="off" value="Look into the distance"></div>
     <p>You can also fine-tune every interval, pick the sound and keep only the reminders you want. Color choices and custom suggestions are Mac only for now.</p>
   </div>
@@ -365,18 +377,18 @@
  "copiado": "Link copied",
  "cena": "Go over the presentation before Thursday and pick the images that are still missing. The opening runs too long: cut the second part and go straight to the example.",
  "demo": "Just this one paragraph and I’ll stop, promise",
- "ritmos": {"suave": "every 40 min", "equilibrado": "every 20 min", "intenso": "every 15 min"},
+ "ritmos": {"suave": "every 40 min", "equilibrado": "every 20 min", "intenso": "every 15 min", "foco25": "every 25 min", "pomodoro": "every 25 min"},
  "segue": "The colors follow your computer’s clock and shift gradually: clear sky in the morning, sage and sand in the afternoon, amber and plum at night. It’s {h} where you are, so right now the app uses the {parte} colors.",
  "fixa": "The background keeps the {parte} colors at any hour.",
  "partes": {"manha": "morning", "tarde": "afternoon", "noite": "night"},
  "visitas": [["Hi! The app does this", "postura"], ["Blink slowly", "piscar"], ["Hey, sit up", "postura"]],
  "baixarPara": {"mac": "Download for Mac", "windows": "Download for Windows", "linux": "Download for Linux"},
- "requisitos": {"mac": "For macOS 14 or later, on Macs with Apple silicon or Intel. The app speaks English, Portuguese and French.", "windows": "For 64-bit Windows 10 or 11 (x64), about 76 MB. Not tested yet on computers with ARM chips. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only.", "linux": "For 64-bit Linux (x86_64), about 42 MB. Tested on Arch Linux. Not tested yet on GNOME, KDE or Fedora. On Wayland, other than Hyprland, you set up the water shortcut in your system settings; the app’s preferences show you how. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only."},
+ "requisitos": {"mac": "For macOS 14 or later, on Macs with Apple silicon or Intel. The app speaks English, Portuguese and French.", "windows": "For 64-bit Windows 10 or 11 (x64), about 76 MB. Not tested yet on computers with ARM chips. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only.", "linux": "For 64-bit Linux (x86_64), about 42 MB. Tested on Arch Linux. Not tested yet on GNOME, KDE or Fedora. On Wayland, other than Hyprland, you set up the water shortcut in your system settings; the app’s preferences show you how. Pet mode works on Hyprland and on X11 with visual effects turned on. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only."},
  "humores": {"cansado": "Boo is sleepy", "sereno": "Boo is calm", "animado": "Boo is full of energy"},
  "pulos": ["No skips left today", "1 skip left today", "{n} skips left today"],
  "urgente": "It’s urgent", "pularBotao": "Skip",
- "notaRitmo": "A break {cada}. In two hours of work, that’s {c} short ones of 20 seconds and {l} of 5 minutes.",
- "longas": ["", "1 long one", "2 long ones"], "agora": "now", "duasHoras": "2 h",
+ "notaRitmo": "A break {cada}. In two hours of work, that’s {c} short ones of {d} and {l} of {e} minutes.",
+ "segundos": "{n} seconds", "minutos": "{n} minutes", "longas": ["", "1 long one", "2 long ones"], "agora": "now", "duasHoras": "2 h",
  "est": {
   "nomes": ["Active time", "Breaks taken", "Skipped", "Glasses of water"],
   "hoje": {"numeros": ["4 h 06 min", "13", "2", "3"], "titulo": "Active time per hour, in minutes", "rotulos": ["8", "9", "10", "11", "12", "13", "14", "15", "16"], "barras": [[35], [22], [33], [20], [0], [41], [29], [39], [27]]},

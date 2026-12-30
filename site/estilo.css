@@ -291,3 +291,7 @@ dialog h2:focus{outline:0}
 .acoes .versao { flex: 0 0 100%; order: 1; }
 .chamada .versao { margin: 0 0 16px; }
 @media (max-width: 700px) { .acoes .versao { order: 0; margin: -2px 0 6px; } }
+
+/* Modo pet: a telinha da postura, com o Boo inteiro na borda de baixo */
+.pet canvas { position: absolute; right: 3%; bottom: 0; width: 112px; height: 112px; }
+@media (min-width: 821px) { .pet { grid-template-columns: 1fr 1.05fr; } .pet .monitor { order: -1; } }
