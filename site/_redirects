@@ -1,0 +1,5 @@
+# Endereços para saber de onde a visita veio: /en/via-sideproject, /via-tabnews. Qualquer nome depois de "via-" serve.
+# Mostram a mesma página, sem desvio, e o nome aparece como página no Cloudflare Web Analytics, que não guarda ?utm.
+# Criado em 2026-12-30.
+/en/via-* /en/ 200
+/via-* / 200
