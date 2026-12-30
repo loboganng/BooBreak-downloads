@@ -177,11 +177,23 @@
   </div>
 </section>
 
+<section class="humor pet" id="pet" data-hora="16.8">
+  <div class="texto">
+    <h2>Deixe o Boo morar na sua tela</h2>
+    <p>Ligue o modo pet e ele fica no cantinho: passeia, cochila e dá os recados de água, postura e piscar. Você arrasta o Boo para onde quiser e faz carinho passando o cursor nele.</p>
+    <p>O modo pet vem desligado. Você liga em Preferências, Lembretes. No Linux, ele ainda não aparece no GNOME, no KDE e no Sway com Wayland.</p>
+  </div>
+  <div class="monitor" aria-hidden="true">
+    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <canvas data-fantasma="pet"></canvas>
+  </div>
+</section>
+
 <section class="jeito" id="jeito" data-hora="16.9">
   <div class="ajuste">
     <h2>Deixe do seu jeito</h2>
     <fieldset><legend>Cores da pausa (mudam esta página também)</legend><div class="opcao cores"><label><input type="radio" name="cor" value="horario" checked><span>Acompanhar o horário</span></label><label><input type="radio" name="cor" value="manha"><span>Manhã</span></label><label><input type="radio" name="cor" value="tarde"><span>Tarde</span></label><label><input type="radio" name="cor" value="noite"><span>Noite</span></label></div><p class="nota" id="nota-cor">As cores seguem o relógio do computador e mudam aos poucos ao longo do dia.</p></fieldset>
-    <fieldset><legend>Ritmo: de quanto em quanto tempo ele chama</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Suave</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Equilibrado</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Intenso</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
+    <fieldset><legend>Ritmo: de quanto em quanto tempo ele chama</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Suave</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Equilibrado</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Intenso</span></label><label><input type="radio" name="ritmo" value="foco25"><span>Foco de 25</span></label><label><input type="radio" name="ritmo" value="pomodoro"><span>Pomodoro clássico</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
     <div class="campo"><label for="sugestao">Sua própria sugestão para a pausa</label><input id="sugestao" type="text" maxlength="32" autocomplete="off" value="Olhe para longe"></div>
     <p>Você também ajusta cada tempo, escolhe o som e liga só os lembretes que quiser. A troca de cores e a sugestão própria, por enquanto, são só do Mac.</p>
   </div>
@@ -365,18 +377,18 @@
  "copiado": "Endereço copiado",
  "cena": "Revisar a apresentação antes de quinta e separar as imagens que ainda faltam. A abertura está longa demais: dá para cortar o segundo bloco e ir direto ao exemplo.",
  "demo": "Só mais este parágrafo e eu paro, prometo",
- "ritmos": {"suave": "a cada 40 min", "equilibrado": "a cada 20 min", "intenso": "a cada 15 min"},
+ "ritmos": {"suave": "a cada 40 min", "equilibrado": "a cada 20 min", "intenso": "a cada 15 min", "foco25": "a cada 25 min", "pomodoro": "a cada 25 min"},
  "segue": "As cores seguem o relógio do computador e mudam aos poucos: céu claro de manhã, sálvia e areia à tarde, âmbar e ameixa à noite. No seu relógio agora ({h}), o app usa o fundo da {parte}.",
  "fixa": "O fundo fica nas cores da {parte} a qualquer hora.",
  "partes": {"manha": "manhã", "tarde": "tarde", "noite": "noite"},
  "visitas": [["Oi! No app é assim", "postura"], ["Pisque devagar", "piscar"], ["Ei, senta direito", "postura"]],
  "baixarPara": {"mac": "Baixar para Mac", "windows": "Baixar para Windows", "linux": "Baixar para Linux"},
- "requisitos": {"mac": "Para macOS 14 ou mais novo, em Mac com chip Apple ou Intel. O app fala português, inglês e francês.", "windows": "Para Windows 10 ou 11 de 64 bits (x64), cerca de 76 MB. Em computadores com chip ARM ainda não foi testado. As estatísticas, a troca de cores, a sugestão própria e os outros atalhos de teclado ainda são só do Mac.", "linux": "Para Linux de 64 bits (x86_64), cerca de 42 MB. Testado no Arch Linux. No GNOME, no KDE e no Fedora ainda não foi testado. No Wayland, fora do Hyprland, você cria o atalho da água nas configurações do sistema; as preferências do app mostram como. As estatísticas, a troca de cores, a sugestão própria e os outros atalhos de teclado ainda são só do Mac."},
+ "requisitos": {"mac": "Para macOS 14 ou mais novo, em Mac com chip Apple ou Intel. O app fala português, inglês e francês.", "windows": "Para Windows 10 ou 11 de 64 bits (x64), cerca de 76 MB. Em computadores com chip ARM ainda não foi testado. As estatísticas, a troca de cores, a sugestão própria e os outros atalhos de teclado ainda são só do Mac.", "linux": "Para Linux de 64 bits (x86_64), cerca de 42 MB. Testado no Arch Linux. No GNOME, no KDE e no Fedora ainda não foi testado. No Wayland, fora do Hyprland, você cria o atalho da água nas configurações do sistema; as preferências do app mostram como. O modo pet funciona no Hyprland e no X11 com efeitos visuais ligados. As estatísticas, a troca de cores, a sugestão própria e os outros atalhos de teclado ainda são só do Mac."},
  "humores": {"cansado": "O Boo está com soninho", "sereno": "O Boo está tranquilo", "animado": "O Boo está cheio de energia"},
  "pulos": ["Os pulos de hoje acabaram", "1 pulo sobrando hoje", "{n} pulos sobrando hoje"],
  "urgente": "É urgente", "pularBotao": "Pular",
- "notaRitmo": "Uma pausa {cada}. Em duas horas de trabalho, são {c} curtas de 20 segundos e {l} de 5 minutos.",
- "longas": ["", "1 longa", "2 longas"], "agora": "agora", "duasHoras": "2 h",
+ "notaRitmo": "Uma pausa {cada}. Em duas horas de trabalho, são {c} curtas de {d} e {l} de {e} minutos.",
+ "segundos": "{n} segundos", "minutos": "{n} minutos", "longas": ["", "1 longa", "2 longas"], "agora": "agora", "duasHoras": "2 h",
  "est": {
   "nomes": ["Tempo ativo", "Pausas feitas", "Puladas", "Copos d’água"],
   "hoje": {"numeros": ["4 h 06 min", "13", "2", "3"], "titulo": "Tempo ativo por hora, em minutos", "rotulos": ["8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h"], "barras": [[35], [22], [33], [20], [0], [41], [29], [39], [27]]},

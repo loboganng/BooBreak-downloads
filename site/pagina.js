@@ -250,8 +250,7 @@ function animarCena(dt) {
   const a = suave(.2, .28, p) * (1 - suave(.48, .53, p)), z = suave(.5, .62, p) * (1 - suave(.84, .94, p));
   aviso.style.opacity = calmo.matches ? a : limita(a * 1.6);
   aviso.style.transform = calmo.matches ? '' : `translateY(${(a - 1) * 12}%) scale(${.35 + .65 * a})`;
-  if (calmo.matches) { pausaMini.style.clipPath = 'none'; pausaMini.style.opacity = z; }
-  else pausaMini.style.clipPath = `circle(${z * 135}% at 84% 2%)`;
+  pausaMini.style.clipPath = 'none'; pausaMini.style.opacity = z;   // a pausa entra e sai em fade, como no app
   $('#mini-falta').textContent = p < .2 ? '2m' : p < .5 ? '18s' : p < .9 ? '' : '20m';
   $('#mini-conta').textContent = '0:' + String(Math.round(20 * (1 - limita((p - .58) / .26)))).padStart(2, '0');
   const n = p < .2 ? 0 : p < .52 ? 1 : p < .88 ? 2 : 3;
@@ -341,11 +340,13 @@ function escreverNota() {
   escrever($('#nota-cor'), ((escolha || 'horario') === 'horario' ? T.segue : T.fixa).replace('{h}', h).replace('{parte}', parte));
 }
 $$('[name=cor]').forEach(i => i.addEventListener('change', escreverNota)); escreverNota(); setInterval(escreverNota, 20000);
-const RITMOS = { suave: [40, 2], equilibrado: [20, 3], intenso: [15, 4] };   // minutos entre pausas e de quantas em quantas vem a longa (RitmoPronto.swift)
+// minutos entre pausas, de quantas em quantas vem a longa, segundos da curta e minutos da longa (RitmoPronto.swift; o Foco de 25 não mexe na longa, que fica na de fábrica)
+const RITMOS = { suave: [40, 2, 20, 5], equilibrado: [20, 3, 20, 5], intenso: [15, 4, 20, 5], foco25: [25, 3, 30, 5], pomodoro: [25, 4, 300, 15] };
 function mostrarRitmo() {
-  const nome = $('[name=ritmo]:checked').value, [cada, longa] = RITMOS[nome], n = 120 / cada, longas = Math.floor(n / longa);
+  const nome = $('[name=ritmo]:checked').value, [cada, longa, curta, dura] = RITMOS[nome], n = Math.floor(120 / cada), longas = Math.floor(n / longa);
   $('#previa-ritmo').textContent = T.ritmos[nome];
-  escrever($('#nota-ritmo'), T.notaRitmo.replace('{cada}', T.ritmos[nome]).replace('{c}', n - longas).replace('{l}', T.longas[longas]));
+  escrever($('#nota-ritmo'), T.notaRitmo.replace('{cada}', T.ritmos[nome]).replace('{c}', n - longas).replace('{l}', T.longas[longas]).replace('{e}', dura)
+    .replace('{d}', curta < 60 ? T.segundos.replace('{n}', curta) : T.minutos.replace('{n}', curta / 60)));
   $('#regua').innerHTML = `<span>${T.agora}</span><div>${Array.from({ length: n }, (_, i) => `<i class="${(i + 1) % longa ? '' : 'longa'}" style="left:${(i + 1) * cada / 1.2}%;animation-delay:${i * 60}ms"></i>`).join('')}</div><span>${T.duasHoras}</span>`;
 }
 $$('[name=ritmo]').forEach(i => i.addEventListener('change', mostrarRitmo)); mostrarRitmo();
@@ -420,7 +421,7 @@ function andarPausa(agora) {
 const visita = $('#visita'), falaDaVisita = $('#visita p'); let ronda = null, quantas = 0, faltaVisita = 16, sobre = false, semVisitas = false;
 try { semVisitas = sessionStorage.getItem('semVisitas') === '1'; } catch {}
 const naTela = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; };
-const ocupada = () => pausa.open || document.activeElement?.matches('input[type=text],textarea') || naTela(cena) || naTela(postura);
+const ocupada = () => pausa.open || document.activeElement?.matches('input[type=text],textarea') || naTela(cena) || naTela(postura) || naTela($('#pet'));
 const cobriria = () => $$('main :is(a,button,input,textarea,video)').some(el => { const r = el.getBoundingClientRect(); return r.width && r.bottom > innerHeight - 90 && r.top < innerHeight && r.right > innerWidth - 340; });   // não chega por cima de um botão
 function recolher() {
   if (visita.contains(document.activeElement)) document.activeElement.blur();
@@ -503,6 +504,19 @@ $$('.botao').forEach(b => b.addEventListener('pointermove', e => {
 // Um toque no fantasminha e ele se espreguiça
 for (const n of ['inicio', 'baixar', 'humor']) fantasmas[n].tela.addEventListener('click', () => { fantasmas[n].feliz = performance.now(); });
 
+// ---------- Modo pet: ele mora no cantinho, dá uma volta e gosta de carinho ----------
+fantasmas.pet.pousado = true;
+fantasmas.pet.tela.addEventListener('pointerenter', () => { fantasmas.pet.feliz = performance.now(); });
+function andarPet(f, agora, dt, parado) {
+  const contente = !parado && f.feliz && agora - f.feliz < 1800;
+  f.energia = (f.energia || 0) + (contente - (f.energia || 0)) * (1 - Math.exp(-dt * 7));
+  if (parado) return;
+  if (!contente) f.volta = ((f.volta || 0) + dt) % 20;          // com carinho, ele para para aproveitar
+  const v = f.volta, x = suave(4, 9, v) - suave(13, 18, v), indo = (v > 4 && v < 9) - (v > 13 && v < 18), anda = indo * Math.sin(Math.PI * ((v - (indo > 0 ? 4 : 13)) / 5));
+  f.inclinar = -5 * anda;
+  f.tela.style.transform = `translate(${(-x * f.tela.parentElement.clientWidth * .48).toFixed(1)}px,${(-3 * Math.abs(anda * Math.sin(v * 5))).toFixed(1)}px)`;
+}
+
 // ---------- Quadro a quadro ----------
 let quadro = 0, antes = 0;
 function andar(agora) {
@@ -532,6 +546,7 @@ function andar(agora) {
       const d = (agora - f.feliz) / 900, pulinho = d < 1 ? Math.sin(d * Math.PI * 3) * (1 - d) ** 2 : 0;
       f.esticar = .32 * pulinho;
     }
+    if (nome === 'pet') andarPet(f, agora, dt, parado);
     if (!parado && (nome === 'inicio' || nome === 'baixar')) olhar(f, dt);
     if (nome === 'b3' && !parado) f.esticar = .22 * Math.max(0, Math.sin(t * .9)) ** 2;
     desenhar(f, parado ? 0 : t + f.fase, f.cor || cor);
