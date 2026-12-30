@@ -538,7 +538,7 @@ function andar(agora) {
   const m = Math.floor(hora * 60);
   escrever($('#relogio'), `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
   const falta = Math.ceil(20 - (Date.now() - chegada) / 60000);
-  escrever($('#falta'), falta > 0 ? falta + 'm' : T.hora);
+  escrever($('#falta'), falta > 0 ? T.testar : T.hora);
   if (quadro++ % 2 === 0 || Math.abs(noite - Math.round(noite)) > .01) pintar(t * 1.6, folego, noite, cores);   // a membrana é lenta: 30 quadros bastam
   if (!inicioDaPausa) { animarCena(dt); animarPostura(agora, dt); }
   for (const [nome, f] of Object.entries(fantasmas)) {
