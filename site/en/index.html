@@ -30,7 +30,7 @@
 <canvas id="membrana" aria-hidden="true"></canvas>
 
 <header class="barra">
-  <a class="marca" href="#inicio">BooBreak <small>beta</small></a>
+  <a class="marca" href="#inicio">BooBreak</a>
   <nav aria-label="Sections">
     <a href="#como">How it works</a>
     <a href="#video">Video</a>
@@ -54,7 +54,7 @@
       <div class="dupla">
       <a class="botao mac" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download>
         <svg viewBox="0 0 40 36" aria-hidden="true"><defs><clipPath id="t1"><rect x="4" y="4" width="32" height="20" rx="2"/></clipPath></defs><rect class="fundo" x="2.5" y="2.5" width="35" height="23" rx="3.5"/><path d="M15 33h10M20 26v7"/><g clip-path="url(#t1)"><g class="espia"><path class="corpo" d="M12.5 28V16a7.5 7.5 0 0 1 15 0v12Z"/><path class="olhos" d="M15.6 16.5q1.2 1.5 2.4 0M22 16.5q1.2 1.5 2.4 0"/></g></g></svg>
-        <span><span class="para">Download for Mac</span><small>Free beta</small></span>
+        <span><span class="para">Download for Mac</span><small>Free, version <span data-versao>0.4.0</span></small></span>
       </a>
       <button class="qual" type="button" aria-expanded="false" aria-controls="sistemas1" aria-label="Choose your system"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg class="seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
       <div class="sistemas" id="sistemas1" hidden>
@@ -63,7 +63,6 @@
         <button type="button" data-so="linux" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.AppImage"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500c-3 0-4.700 2.200-4.700 5.200 0 2.300-.5 3.500-1.700 5.300C4.300 14 3.700 15.600 3.900 17.600L2.200 20.300c-.4.700 0 1.400.8 1.600l4.600.9c.9.200 1.700-.3 1.900-1.100h5c.2.800 1 1.300 1.900 1.100l4.600-.9c.8-.2 1.200-.9.8-1.600l-1.700-2.700c.2-2-.4-3.600-1.700-5.600-1.200-1.800-1.700-3-1.700-5.300 0-3-1.700-5.200-4.700-5.200ZM10.200 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM13.800 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM12 8.700l2.100 1.200L12 11.300 9.900 9.900ZM12 12.300c2.500 0 4 2.300 4 4.700 0 1.700-1.700 2.700-4 2.700s-4-1-4-2.700c0-2.400 1.500-4.700 4-4.700Z"/></svg><span>Linux<small>64-bit (x86_64)</small></span></button>
       </div>
       </div>
-      <p class="versao">Version <span data-versao>0.3.0</span> beta</p>
       <button class="botao leve" type="button" data-pausa>Try it here for 20 seconds</button>
       <p class="baixou" role="status" hidden>Got the file? <a href="#primeira-vez">See how to open it the first time</a></p>
     </div>
@@ -181,7 +180,7 @@
   <div class="texto">
     <h2>Let Boo live on your screen</h2>
     <p>Turn on pet mode and Boo settles in the corner: it wanders, naps and brings your water, posture and blink reminders. Drag it wherever you like, and move the cursor over it to pet it.</p>
-    <p>Pet mode is off by default. Turn it on under Reminders in the app’s preferences. On Linux, it doesn’t appear yet on GNOME, KDE or Sway with Wayland.</p>
+    <p>Pet mode is off by default. Turn it on under Reminders in the app’s preferences. It works on Mac, Windows and Linux. The exceptions, for now, are GNOME, KDE and Sway with Wayland.</p>
   </div>
   <div class="monitor" aria-hidden="true">
     <div class="folha"><i></i><i></i><i></i><i></i></div>
@@ -225,8 +224,8 @@
 <section class="noite" id="privacidade" data-hora="18.2">
   <h2>What you do stays on your computer</h2>
   <div class="colunas">
-    <p>BooBreak works offline and collects no data. It only goes online once a day, to check for a new version, and you can turn that off. Your break stats are stored only on your computer, and you can erase them whenever you like.</p>
-    <p>It can tell you’re typing from the time since your last keystroke, and it never knows which key it was. The only permission it may ask for is Calendar, on a Mac, and only if you want to use it.</p>
+    <p>BooBreak works offline and collects no data. It only goes online once a day, to check for a new version, and you can turn that off.</p>
+    <p>It can tell you’re typing, but it never knows which key it was. The only permission it may ask for is Calendar, on a Mac, and only if you want it.</p>
   </div>
 </section>
 
@@ -245,7 +244,7 @@
     <div class="dupla grande">
       <a class="botao mac grande" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download id="baixar-dmg">
         <svg viewBox="0 0 40 36" aria-hidden="true"><defs><clipPath id="t2"><rect x="4" y="4" width="32" height="20" rx="2"/></clipPath></defs><rect class="fundo" x="2.5" y="2.5" width="35" height="23" rx="3.5"/><path d="M15 33h10M20 26v7"/><g clip-path="url(#t2)"><g class="espia"><path class="corpo" d="M12.5 28V16a7.5 7.5 0 0 1 15 0v12Z"/><path class="olhos" d="M15.6 16.5q1.2 1.5 2.4 0M22 16.5q1.2 1.5 2.4 0"/></g></g></svg>
-        <span><span class="para">Download for Mac</span><small>Free beta</small></span>
+        <span><span class="para">Download for Mac</span><small>Version <span data-versao>0.4.0</span></small></span>
       </a>
       <button class="qual" type="button" aria-expanded="false" aria-controls="sistemas2" aria-label="Choose your system"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg class="seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
       <div class="sistemas" id="sistemas2" hidden>
@@ -254,15 +253,14 @@
         <button type="button" data-so="linux" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.AppImage"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500c-3 0-4.700 2.200-4.700 5.200 0 2.300-.5 3.500-1.700 5.300C4.300 14 3.700 15.600 3.900 17.600L2.200 20.300c-.4.700 0 1.400.8 1.600l4.600.9c.9.200 1.700-.3 1.900-1.100h5c.2.800 1 1.300 1.900 1.100l4.600-.9c.8-.2 1.200-.9.8-1.600l-1.700-2.700c.2-2-.4-3.600-1.700-5.600-1.200-1.800-1.700-3-1.700-5.300 0-3-1.700-5.200-4.700-5.200ZM10.200 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM13.800 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM12 8.700l2.100 1.200L12 11.300 9.900 9.900ZM12 12.300c2.500 0 4 2.300 4 4.700 0 1.700-1.700 2.700-4 2.700s-4-1-4-2.700c0-2.400 1.500-4.700 4-4.700Z"/></svg><span>Linux<small>64-bit (x86_64)</small></span></button>
       </div>
       </div>
-    <p class="versao">Version <span data-versao>0.3.0</span> beta</p>
     <p class="baixou" role="status" hidden>Got the file? <a href="#primeira-vez">See how to open it the first time</a></p>
-    <p class="requisitos" id="requisitos">For macOS 14 or later, on Macs with Apple silicon or Intel. The app speaks English, Portuguese and French.</p>
+    <p class="requisitos" id="requisitos">For macOS 14 or later, on Apple silicon or Intel.</p>
+    <p class="requisitos">Free during the beta. It may have bugs. When a new version comes out, it downloads it and lets you know.</p>
     <p class="requisitos" id="outro-aparelho" hidden>BooBreak is for computers. <button type="button" id="copiar">Copy the link to open it there</button></p>
   </div>
   <canvas class="fantasma" data-fantasma="baixar" aria-hidden="true"></canvas>
-  <p class="beta"><strong>This is a beta.</strong> BooBreak is free during the beta, and it may have bugs. When a new version comes out, it downloads it and lets you know.</p>
   <!-- CONTATO DA BETA: quando o e-mail existir, troque EMAIL nos dois lugares e tire esta linha de dentro do comentário (o mesmo em index.html).
-  <p class="beta">Found a bug or have an idea? <a href="mailto:EMAIL">Write to EMAIL</a></p>
+  <p class="contato">Found a bug or have an idea? <a href="mailto:EMAIL">Write to EMAIL</a></p>
   -->
 </section>
 
@@ -270,7 +268,7 @@
   <h2 tabindex="-1">Opening it for the first time</h2>
   <div class="opcao" role="radiogroup" aria-label="System"><label><input type="radio" name="so" value="mac" checked><span><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac</span></label><label><input type="radio" name="so" value="windows"><span><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.500v9.500H2zM12.500 2H22v9.500h-9.500zM2 12.500h9.500V22H2zM12.500 12.500H22V22h-9.500z"/></svg>Windows</span></label><label><input type="radio" name="so" value="linux"><span><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500c-3 0-4.700 2.200-4.700 5.200 0 2.300-.5 3.500-1.700 5.300C4.300 14 3.700 15.600 3.900 17.600L2.200 20.300c-.4.700 0 1.400.8 1.600l4.600.9c.9.200 1.700-.3 1.900-1.100h5c.2.800 1 1.300 1.900 1.100l4.600-.9c.8-.2 1.200-.9.8-1.600l-1.700-2.700c.2-2-.4-3.600-1.700-5.600-1.200-1.800-1.700-3-1.700-5.300 0-3-1.700-5.200-4.700-5.200ZM10.200 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM13.800 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM12 8.700l2.100 1.200L12 11.300 9.900 9.900ZM12 12.300c2.500 0 4 2.300 4 4.700 0 1.700-1.700 2.700-4 2.700s-4-1-4-2.700c0-2.400 1.500-4.700 4-4.700Z"/></svg>Linux</span></label></div>
   <div class="passos" data-passos="mac">
-  <p>Apple hasn’t checked BooBreak yet, because that review is a paid program. So macOS blocks the first launch and asks you to allow the app. You only do it once.</p>
+  <p>Apple hasn’t checked BooBreak yet, so your Mac asks you to allow the app. You only do it once.</p>
   <ol>
     <li>
       <div class="desenho" aria-hidden="true"><img src="../midia/icone.png" alt="" width="76" height="76"><svg viewBox="0 0 44 20"><path d="M2 10h38M32 3l8 7-8 7"/></svg><svg class="pasta" viewBox="0 0 80 64"><path d="M4 12a6 6 0 0 1 6-6h18l7 8h35a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z"/></svg></div>
@@ -285,13 +283,17 @@
     <li>
       <div class="desenho" aria-hidden="true"><div class="ajustes"><b>Privacy &amp; Security</b><span>“BooBreak” was blocked</span><i>Open Anyway</i></div></div>
       <h3>Allow it in Settings</h3>
-      <p>In System Settings, Privacy &amp; Security, scroll to “Open Anyway” and confirm with your password. The button stays there for about an hour.</p>
+      <p>In Privacy &amp; Security, scroll to “Open Anyway” and confirm with your password.</p>
     </li>
   </ol>
-  <p class="nota">On macOS 14 it’s shorter: right-click the app, choose Open and confirm.</p>
+  <details><summary>More about Mac</summary>
+  <p>On macOS 14 it’s shorter: right-click the app, choose Open and confirm.</p>
+  <p>The “Open Anyway” button stays in Settings for about an hour. If it’s gone, try opening the app again.</p>
+  <p>The app speaks English, Portuguese and French.</p>
+  </details>
   </div>
   <div class="passos" data-passos="windows" hidden>
-  <p>BooBreak doesn’t have the paid certificate Windows checks yet, so Windows usually shows a warning when you open the downloaded file.</p>
+  <p>BooBreak doesn’t have the certificate Windows checks yet, so you may see a warning the first time.</p>
   <ol>
     <li>
       <div class="desenho" aria-hidden="true"><img src="../midia/icone.png" alt="" width="76" height="76"><svg viewBox="0 0 44 20"><path d="M2 10h38M32 3l8 7-8 7"/></svg><svg class="pasta" viewBox="0 0 80 64"><path d="M4 12a6 6 0 0 1 6-6h18l7 8h35a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z"/></svg></div>
@@ -309,8 +311,11 @@
       <p>Click “Run anyway”. The welcome screens open and show you where Boo lives.</p>
     </li>
   </ol>
-  <p class="nota">Can’t find Boo? Click the little arrow by the clock and drag the icon onto the taskbar.</p>
-  <p class="nota">On some Windows 11 computers, a protection called Smart App Control blocks the app with no option to open it. BooBreak doesn’t work there yet, and we don’t recommend turning the protection off for it.</p>
+  <details><summary>More about Windows</summary>
+  <p>Can’t find Boo? Click the little arrow by the clock and drag the icon onto the taskbar.</p>
+  <p>On some Windows 11 computers, a protection called Smart App Control blocks the app with no option to open it. BooBreak doesn’t work there yet, and we don’t recommend turning the protection off for it.</p>
+  <p>Not tested yet on computers with ARM chips. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only.</p>
+  </details>
   </div>
   <div class="passos" data-passos="linux" hidden>
   <p>Linux doesn’t usually block the app. You only need to say the file is a program.</p>
@@ -331,14 +336,18 @@
       <p>Double-click the file. The welcome screens open and show you where to find Boo.</p>
     </li>
   </ol>
-  <p class="nota">On GNOME, the tray icon needs the AppIndicator extension. Without it the icon won’t show, and you reach the preferences by opening the app again.</p>
-  <p class="nota">If your system uses Wayland, BooBreak needs XWayland. If the file won’t open because FUSE is missing, run this in a terminal, in its folder: <code>./BooBreak.AppImage --appimage-extract-and-run</code></p>
+  <details><summary>More about Linux</summary>
+  <p>On GNOME, the tray icon needs the AppIndicator extension. Without it the icon won’t show, and you reach the preferences by opening the app again.</p>
+  <p>If your system uses Wayland, BooBreak needs XWayland. If the file won’t open because FUSE is missing, run this in a terminal, in its folder: <code>./BooBreak.AppImage --appimage-extract-and-run</code></p>
+  <p>Tested on Arch Linux. Not tested yet on GNOME, KDE or Fedora. On Wayland, other than Hyprland, you set up the water shortcut in your system settings; the app’s preferences show you how.</p>
+  <p>Pet mode works on Hyprland and on X11 with visual effects turned on. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only.</p>
+  </details>
   </div>
 </section>
 </main>
 
 <footer data-hora="20">
-  <span>BooBreak, version <span data-versao>0.3.0</span> beta</span>
+  <span>BooBreak</span>
   <a href="#inicio">Back to the start of the day</a>
 </footer>
 <aside class="visita" id="visita" inert>
@@ -383,7 +392,7 @@
  "partes": {"manha": "morning", "tarde": "afternoon", "noite": "night"},
  "visitas": [["Hi! The app does this", "postura"], ["Blink slowly", "piscar"], ["Hey, sit up", "postura"]],
  "baixarPara": {"mac": "Download for Mac", "windows": "Download for Windows", "linux": "Download for Linux"},
- "requisitos": {"mac": "For macOS 14 or later, on Macs with Apple silicon or Intel. The app speaks English, Portuguese and French.", "windows": "For 64-bit Windows 10 or 11 (x64), about 76 MB. Not tested yet on computers with ARM chips. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only.", "linux": "For 64-bit Linux (x86_64), about 42 MB. Tested on Arch Linux. Not tested yet on GNOME, KDE or Fedora. On Wayland, other than Hyprland, you set up the water shortcut in your system settings; the app’s preferences show you how. Pet mode works on Hyprland and on X11 with visual effects turned on. Statistics, color choices, custom suggestions and the other keyboard shortcuts are still Mac only."},
+ "requisitos": {"mac": "For macOS 14 or later, on Apple silicon or Intel.", "windows": "For 64-bit Windows 10 or 11 (x64), about 76 MB.", "linux": "For 64-bit Linux (x86_64), about 42 MB."},
  "humores": {"cansado": "Boo is sleepy", "sereno": "Boo is calm", "animado": "Boo is full of energy"},
  "pulos": ["No skips left today", "1 skip left today", "{n} skips left today"],
  "urgente": "It’s urgent", "pularBotao": "Skip",
