@@ -18,6 +18,8 @@
   // Se a escolha não pôde ser guardada, ela segue no endereço.
   let guardada; try { guardada = localStorage.getItem('lingua'); } catch { /* idem */ }
   if (url.href !== location.href && guardada !== quer) url.searchParams.set('lingua', quer);
-  url.pathname = quer === 'en' ? '/en/' : '/';
+  // O nome da comunidade (/via-tabnews, veja _redirects) segue junto, senão a visita perde a origem.
+  const via = url.pathname.match(/\/(via-[^/]+)$/)?.[1] ?? '';
+  url.pathname = (quer === 'en' ? '/en/' : '/') + via;
   location.replace(url);
 })();
