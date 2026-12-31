@@ -26,3 +26,6 @@
 /blog/apps-de-pausa/ /pt/blog/apps-de-pausa/ 301
 /blog/pet-de-mesa /pt/blog/pet-de-mesa/ 301
 /blog/pet-de-mesa/ /pt/blog/pet-de-mesa/ 301
+
+# Prova do Google Search Console, de 2026-12-31. Sem esta linha a Cloudflare tira o .html com um desvio. Não apagar, nem o arquivo.
+/google207884f417c4d65c.html /google207884f417c4d65c 200
