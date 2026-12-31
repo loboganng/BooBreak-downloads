@@ -29,3 +29,9 @@
 
 # Prova do Google Search Console, de 2026-12-31. Sem esta linha a Cloudflare tira o .html com um desvio. Não apagar, nem o arquivo.
 /google207884f417c4d65c.html /google207884f417c4d65c 200
+
+# Formulário "Conte para o Boo", no Tally, de 2026-12-31. O app do Mac abre /oi (português) e /en/oi (inglês e francês). Não apagar.
+/oi https://tally.so/r/6DR40N 302
+/oi/ https://tally.so/r/6DR40N 302
+/en/oi https://tally.so/r/8NG2Yr 302
+/en/oi/ https://tally.so/r/8NG2Yr 302
