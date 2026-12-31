@@ -99,10 +99,14 @@ textarea{caret-color:currentColor}
 /* Manhã */
 .inicio{min-height:100svh;display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(28px,4vw,64px);align-items:center;padding-block:76px clamp(40px,6vh,72px)}
 .inicio p{font-size:clamp(19px,1.65vw,25px);line-height:1.45;margin:28px 0 32px;max-width:30em}
-.monitor.vida{order:1;aspect-ratio:10/9;max-height:76svh;width:100%;container-type:inline-size;color:#1c2142}
-.vida .folha{left:7%;top:16%;width:56%;height:52%}
-.vida .fantasma{position:absolute;right:3%;bottom:0;width:36cqw;height:36cqw;cursor:pointer}
-.vida .balao{left:0;right:auto;bottom:38cqw;padding:.5em 1.05em;border-radius:1.4em;font-size:clamp(15px,3.3cqw,23px)}
+/* Uma tela de computador: a moldura, a base e o cantinho de onde o Boo sobe */
+.vida{order:1;width:100%;container-type:inline-size;color:#1c2142}
+.vida .monitor{aspect-ratio:16/11;max-height:68svh;width:100%;border:clamp(6px,1.5cqw,10px) solid #20264a;border-radius:clamp(16px,3.6cqw,26px)}
+.vida::after{content:"";display:block;height:clamp(9px,2.3cqw,15px);margin:0 -2.5%;border-radius:3px 3px 30px 30px;background:linear-gradient(#eef0fc,#b4bbdf);box-shadow:0 22px 40px rgb(30 40 90/.22)}
+.vida .folha{left:7%;top:15%;width:56%;height:66%;padding:5% 4.5%}
+.vida .folha i{transform-origin:0 50%}.vida .folha i:nth-child(4){width:78%}
+.vida .toca{right:2%;width:33cqw;height:33cqw;pointer-events:auto}.vida .fantasma{width:33cqw;height:33cqw;cursor:pointer}
+.vida .balao{right:32.5cqw;bottom:8cqw;padding:.5em .95em;border-radius:1.4em;font-size:clamp(11.5px,3.6cqw,22px)}
 
 /* A pausa, presa enquanto rola */
 .cena{height:400vh;padding:0}
@@ -280,7 +284,7 @@ dialog h2:focus{outline:0}
 @media(max-width:820px){
   .barra{gap:14px;padding:0 12px 0 16px}.barra nav a:not(:last-child),.relogio{display:none}.barra nav{margin-right:0}.idioma{margin-left:auto}.idioma summary{min-width:44px;justify-content:center}.longo{display:none}.curto{display:inline}.primeira .opcao span{padding:0 14px;gap:7px}
   .beneficios canvas{width:130px;height:130px;margin-left:-16px}
-  .inicio{grid-template-columns:minmax(0,1fr);align-content:space-evenly;gap:22px;padding-top:62px}.monitor.vida{order:0;aspect-ratio:auto;height:min(38svh,340px)}.vida .folha{width:58%;height:50%}
+  .inicio{grid-template-columns:minmax(0,1fr);align-content:space-evenly;gap:22px;padding-top:62px}.vida{order:0}.vida .monitor{aspect-ratio:auto;height:min(35svh,310px)}
   .inicio p{margin:18px 0 24px}
   .tela{aspect-ratio:auto;height:min(64svh,560px)}
   .janela{left:5%;width:90%;top:26%;height:68%}.mini-barra span:nth-of-type(-n+2){display:none}

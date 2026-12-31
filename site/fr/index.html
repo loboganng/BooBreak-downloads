@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script src="/idioma.js"></script>
-<title>BooBreak : le petit fantôme qui prend soin de vous</title>
+<title>BooBreak : un petit fantôme qui vous rappelle de faire des pauses</title>
 <meta name="claude:search" content="Page de BooBreak, une app de pauses pour Mac, Windows et Linux avec un petit fantôme qui vit au rythme de l’horloge. Version bêta. Montre le préavis, la pause et les rappels en action, permet de faire une pause de 20 secondes sur la page et explique comment télécharger et ouvrir l’app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Le petit fantôme qui vit sur votre écran et prend soin de vous. Boo vous rappelle de boire de l’eau, de reposer vos yeux et de vous redresser.">
-<meta property="og:title" content="BooBreak : le petit fantôme qui prend soin de vous">
+<meta name="description" content="Un petit fantôme qui vous rappelle de faire des pauses, de boire de l’eau, de reposer vos yeux et de vous redresser. Pour Mac, Windows et Linux.">
+<meta property="og:title" content="BooBreak : un petit fantôme qui vous rappelle de faire des pauses">
 <meta property="og:description" content="Pendant que vous vous occupez du reste, Boo vous rappelle de boire de l’eau, de reposer vos yeux et de vous redresser. Pour Mac, Windows et Linux.">
 <meta property="og:site_name" content="BooBreak">
 <meta property="og:type" content="website">
@@ -50,15 +50,15 @@
 
 <main>
 <section class="inicio" id="inicio" data-hora="9.2">
-  <div class="monitor vida" aria-hidden="true">
+  <div class="vida" aria-hidden="true"><div class="monitor">
     <div class="mini-barra"><b>Notes</b><span class="fim">10:24</span></div>
-    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <div class="folha"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="balao" id="fala"></span>
-    <canvas class="fantasma" data-fantasma="inicio"></canvas>
-  </div>
+    <div class="toca"><canvas class="fantasma" data-fantasma="inicio"></canvas></div>
+  </div></div>
   <div class="texto">
-    <h1>Le petit fantôme qui vit sur votre écran et prend soin de vous</h1>
-    <p>Boo vous rappelle de boire de l’eau, de reposer vos yeux et de vous redresser. Et il sait attendre quand vous êtes occupé.</p>
+    <h1>Un petit fantôme qui vous rappelle de faire des pauses</h1>
+    <p>Boo vous aide aussi à boire de l’eau, à reposer vos yeux et à vous redresser. Et il sait attendre quand vous êtes occupé.</p>
     <div class="acoes">
       <div class="dupla">
       <a class="botao mac" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download>
@@ -387,7 +387,7 @@
  "continue_": "Vous pouvez continuer",
  "copos": "{n} verres sur 8",
  "meta": "Objectif du jour atteint",
- "vida": {"agua": "Une gorgée d’eau ?", "postura": "Allez, on se redresse", "piscar": "Clignez lentement"},
+ "vida": [["Pause dans 20 secondes", "pausa"], ["Une gorgée d’eau ?", "agua"], ["Allez, on se redresse", "postura"], ["Clignez lentement", "piscar"]],
  "testar": "Faire une pause",
  "hora": "C’est la pause",
  "inspire": "Inspirez",

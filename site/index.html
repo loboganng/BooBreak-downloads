@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script src="/idioma.js"></script>
-<title>BooBreak: the little ghost who looks after you</title>
+<title>BooBreak: a little ghost that reminds you to take breaks</title>
 <meta name="claude:search" content="Page for BooBreak, a break app for Mac, Windows and Linux with a little ghost that lives by the clock. Beta version. Shows the notice, the break and the reminders at work, lets you take a 20-second break on the page, and explains how to download and open it.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The little ghost who lives on your screen and takes care of you. Boo reminds you to drink water, rest your eyes and sit up straight.">
-<meta property="og:title" content="BooBreak: the little ghost who looks after you">
+<meta name="description" content="A little ghost that reminds you to take breaks, drink water, rest your eyes and sit up straight. For Mac, Windows and Linux.">
+<meta property="og:title" content="BooBreak: a little ghost that reminds you to take breaks">
 <meta property="og:description" content="While you do everything else, Boo reminds you to drink water, rest your eyes and sit up straight. For Mac, Windows and Linux.">
 <meta property="og:site_name" content="BooBreak">
 <meta property="og:type" content="website">
@@ -50,15 +50,15 @@
 
 <main>
 <section class="inicio" id="inicio" data-hora="9.2">
-  <div class="monitor vida" aria-hidden="true">
+  <div class="vida" aria-hidden="true"><div class="monitor">
     <div class="mini-barra"><b>Notes</b><span class="fim">10:24</span></div>
-    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <div class="folha"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="balao" id="fala"></span>
-    <canvas class="fantasma" data-fantasma="inicio"></canvas>
-  </div>
+    <div class="toca"><canvas class="fantasma" data-fantasma="inicio"></canvas></div>
+  </div></div>
   <div class="texto">
-    <h1>The little ghost who lives on your screen and takes care of you</h1>
-    <p>Boo reminds you to drink water, rest your eyes and sit up straight. And it knows how to wait when you’re busy.</p>
+    <h1>A little ghost that reminds you to take breaks</h1>
+    <p>Boo also helps you drink water, rest your eyes and sit up straight. And it knows how to wait when you’re busy.</p>
     <div class="acoes">
       <div class="dupla">
       <a class="botao mac" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download>
@@ -387,7 +387,7 @@
  "continue_": "Carry on",
  "copos": "{n} of 8 glasses",
  "meta": "Goal reached for today",
- "vida": {"agua": "A sip of water?", "postura": "Hey, sit up", "piscar": "Blink slowly"},
+ "vida": [["Break in 20 seconds", "pausa"], ["A sip of water?", "agua"], ["Hey, sit up", "postura"], ["Blink slowly", "piscar"]],
  "testar": "Try a break",
  "hora": "Break time",
  "inspire": "Breathe in",
