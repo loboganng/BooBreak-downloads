@@ -130,3 +130,6 @@ document.addEventListener('click', e => {
   if (a) try { localStorage.setItem('lingua', a.dataset.lingua); } catch { /* sem armazenamento, vale a do navegador */ }
 });
 }
+
+// O e-mail só é montado aqui, para os robôs de spam não o lerem no HTML
+document.querySelectorAll('[data-correio]').forEach(a => { const e = a.dataset.correio + '@' + 'gmail.com'; a.textContent = e; a.href = 'mailto:' + e; });
