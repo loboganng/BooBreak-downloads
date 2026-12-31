@@ -497,9 +497,10 @@ fetch('/versao').then(r => r.ok ? r.json() : null).then(v => {
 if (celular) {
   // No celular não há o que baixar: o botão manda o endereço para o computador, pelo menu de compartilhar ou copiando
   document.body.classList.add('celular');
+  $('.gratis').textContent = $('.gratis').textContent.split(',')[0] + '. ' + T.onde; $('#requisitos').textContent = T.onde + '.';
   $$('.dupla .botao').forEach(a => {
     const acao = a.querySelector('.acao'), endereco = location.href.split('#')[0];
-    acao.textContent = T.enviar; a.querySelector('small').textContent = T.onde;
+    acao.textContent = T.enviar; a.querySelector('.so-leitor').remove();
     a.removeAttribute('href'); a.removeAttribute('download'); a.setAttribute('role', 'button'); a.tabIndex = 0;
     const enviar = async () => {
       try { if (navigator.share) return await navigator.share({ title: 'BooBreak', url: endereco }); } catch (e) { if (e.name === 'AbortError') return; }
