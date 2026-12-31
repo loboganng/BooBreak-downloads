@@ -308,5 +308,6 @@ dialog h2:focus{outline:0}
 
 /* Modo pet: a telinha da postura, com o Boo inteiro na borda de baixo */
 .pet canvas { position: absolute; right: 3%; bottom: 0; width: 112px; height: 112px; }
+.pet .seta { position: absolute; right: calc(3% + 27px); bottom: 64px; width: 22px; height: 31px; opacity: 0; pointer-events: none; transform-origin: 0 0; fill: #1c2142; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgb(20 26 60 / .35)); }
 @media (min-width: 821px) { .pet { grid-template-columns: 1fr 1.05fr; } .pet .monitor { order: -1; } }
 @media(max-width:340px){.painel .topo{font-size:15px}.painel .topo canvas{display:none}.painel dd{font-size:19px}.cartao canvas{width:40px;height:40px}.cartao button{padding:0 10px;font-size:15px}.dupla.grande .botao.mac{white-space:normal}}
