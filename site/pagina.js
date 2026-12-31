@@ -426,7 +426,7 @@ function andarPausa(agora) {
 const visita = $('#visita'), falaDaVisita = $('#visita p'); let ronda = null, quantas = 0, faltaVisita = 16, sobre = false, semVisitas = false;
 try { semVisitas = sessionStorage.getItem('semVisitas') === '1'; } catch {}
 const naTela = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; };
-const ocupada = () => pausa.open || document.activeElement?.matches('input[type=text],textarea') || naTela(cena) || naTela(postura) || naTela($('#pet'));
+const ocupada = () => pausa.open || document.activeElement?.matches('input[type=text],textarea') || naTela($('#inicio')) || naTela(cena) || naTela(postura) || naTela($('#pet'));
 const cobriria = () => $$('main :is(a,button,input,textarea,video)').some(el => { const r = el.getBoundingClientRect(); return r.width && r.bottom > innerHeight - 90 && r.top < innerHeight && r.right > innerWidth - 340; });   // não chega por cima de um botão
 function recolher() {
   if (visita.contains(document.activeElement)) document.activeElement.blur();
@@ -502,6 +502,11 @@ $$('.qual').forEach(b => {
   b.parentElement.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { abrir(false); b.focus(); } });
 });
 
+// ---------- Menu de línguas: fecha com um clique fora ou com Esc ----------
+const linguas = $('.idioma');
+addEventListener('pointerdown', e => { if (!linguas.contains(e.target)) linguas.open = false; });
+linguas.addEventListener('keydown', e => { if (e.key === 'Escape' && linguas.open) { linguas.open = false; linguas.firstElementChild.focus(); } });
+
 // ---------- Botões: a luz acompanha o cursor ----------
 $$('.botao').forEach(b => b.addEventListener('pointermove', e => {
   const r = b.getBoundingClientRect(); b.style.setProperty('--mx', e.clientX - r.left + 'px'); b.style.setProperty('--my', e.clientY - r.top + 'px');
@@ -520,6 +525,28 @@ function andarPet(f, agora, dt, parado) {
   const v = f.volta, x = suave(4, 9, v) - suave(13, 18, v), indo = (v > 4 && v < 9) - (v > 13 && v < 18), anda = indo * Math.sin(Math.PI * ((v - (indo > 0 ? 4 : 13)) / 5));
   f.inclinar = -5 * anda;
   f.tela.style.transform = `translate(${(-x * f.tela.parentElement.clientWidth * .48).toFixed(1)}px,${(-3 * Math.abs(anda * Math.sin(v * 5))).toFixed(1)}px)`;
+}
+
+// ---------- Topo: um dia do Boo na tela, em 26 segundos. Ele passeia, oferece água, arruma a postura e pisca ----------
+const vida = fantasmas.inicio, casa = $('.vida'), fala = $('#fala');
+vida.pousado = true;
+const VIDA = [['agua', 6.6, 10.8], ['postura', 12, 16], ['piscar', 21.6, 25.2]];     // o que ele diz, de quando a quando
+function viver(f, agora, dt, parado) {
+  const t = f.dia = parado ? 8 : ((f.dia ?? 1) + dt) % 26, vai = suave(2.2, 6, t), volta = suave(17, 21, t), x = vai - volta;
+  const passo = parado ? 0 : Math.sin(Math.PI * limita((t - 2.2) / 3.8)) - Math.sin(Math.PI * limita((t - 17) / 4));
+  const largura = casa.clientWidth, L = f.tela.clientWidth, anda = -x * (largura - L) * .52;
+  const torto = suave(11.4, 12.4, t) * (1 - suave(13.6, 14.3, t)), reto = suave(13.6, 14.2, t) * (1 - suave(15, 16, t));
+  const contente = !parado && (f.feliz && agora - f.feliz < 1800 || (t > 9 && t < 10.8));       // bebeu a água, ou ganhou carinho
+  if (t > 9 && t - dt <= 9) f.feliz = agora;
+  f.energia = (f.energia || 0) + (contente - (f.energia || 0)) * (1 - Math.exp(-dt * 7));
+  f.inclinar = -5 * passo - 13 * torto;
+  f.esticar = (f.feliz && agora - f.feliz < 900 ? f.esticar || 0 : 0) - .1 * torto + .16 * reto;
+  f.olhar = t > 21.8 ? olharDoPiscar(t - 21.9) + (-1 - olharDoPiscar(3.3)) * suave(25.2, 25.8, t) : null;
+  f.tela.style.transform = `translate(${anda.toFixed(1)}px,${(-4 * Math.abs(passo * Math.sin(t * 5))).toFixed(1)}px)`;
+  const dita = VIDA.find(([, de, ate]) => t > de - .1 && t < ate + .4);
+  if (dita) escrever(fala, T.vida[dita[0]]);
+  const a = dita ? suave(dita[1], dita[1] + .35, t) * (1 - suave(dita[2], dita[2] + .35, t)) : 0, centro = f.tela.offsetLeft + L / 2 + anda, meia = fala.offsetWidth / 2;
+  fala.style.opacity = a; fala.style.transform = `translate(${(limita(centro, meia + 12, largura - meia - 12) - meia).toFixed(1)}px,${(10 * (1 - a)).toFixed(1)}px)`;
 }
 
 // ---------- Quadro a quadro ----------
@@ -552,6 +579,7 @@ function andar(agora) {
       f.esticar = .32 * pulinho;
     }
     if (nome === 'pet') andarPet(f, agora, dt, parado);
+    if (nome === 'inicio') viver(f, agora, dt, parado);
     if (!parado && (nome === 'inicio' || nome === 'baixar')) olhar(f, dt);
     if (nome === 'b3' && !parado) f.esticar = .22 * Math.max(0, Math.sin(t * .9)) ** 2;
     desenhar(f, parado ? 0 : t + f.fase, f.cor || cor);

@@ -1,5 +1,28 @@
-# Endereços para saber de onde a visita veio: /en/via-sideproject, /via-tabnews. Qualquer nome depois de "via-" serve.
-# Mostram a mesma página, sem desvio, e o nome aparece como página no Cloudflare Web Analytics, que não guarda ?utm.
-# Criado em 2026-12-30.
-/en/via-* /en/ 200
-/via-* / 200
+# Endereços do site. Criado em 2026-12-30. Atualizado em 2026-12-31: inglês na raiz, português em /pt/, francês em /fr/.
+# Vale a primeira linha que combinar.
+
+# De onde a visita veio: /en/via-sideproject, /via-tabnews. Qualquer nome depois de "via-" serve.
+# Mostram a página inicial, sem desvio, e o nome aparece como página no Cloudflare Web Analytics, que não guarda ?utm.
+# /via-NOME é português, porque é o endereço dos posts em português que já estão no ar.
+/en/via-* / 200
+/pt/via-* /pt/ 200
+/fr/via-* /fr/ 200
+/via-* /pt/ 200
+
+# Endereços de antes de 2026-12-31. Não apagar: já foram enviados aos buscadores.
+/en / 301
+/en/ / 301
+/en/blog /blog/ 301
+/en/blog/* /blog/:splat 301
+/en/privacy /privacy/ 301
+/en/privacy/ /privacy/ 301
+/privacidade /pt/privacidade/ 301
+/privacidade/ /pt/privacidade/ 301
+/blog/regra-20-20-20 /pt/blog/regra-20-20-20/ 301
+/blog/regra-20-20-20/ /pt/blog/regra-20-20-20/ 301
+/blog/pausas-para-quem-programa /pt/blog/pausas-para-quem-programa/ 301
+/blog/pausas-para-quem-programa/ /pt/blog/pausas-para-quem-programa/ 301
+/blog/apps-de-pausa /pt/blog/apps-de-pausa/ 301
+/blog/apps-de-pausa/ /pt/blog/apps-de-pausa/ 301
+/blog/pet-de-mesa /pt/blog/pet-de-mesa/ 301
+/blog/pet-de-mesa/ /pt/blog/pet-de-mesa/ 301
