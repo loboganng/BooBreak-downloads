@@ -547,26 +547,27 @@ function andarPet(f, agora, dt, parado) {
   f.tela.style.transform = `translate(${(-x * f.tela.parentElement.clientWidth * .48).toFixed(1)}px,${(-3 * Math.abs(anda * Math.sin(v * 5))).toFixed(1)}px)`;
 }
 
-// ---------- Topo: um dia do Boo na tela, em 26 segundos. Ele passeia, oferece água, arruma a postura e pisca ----------
-const vida = fantasmas.inicio, casa = $('.vida'), fala = $('#fala');
-vida.pousado = true;
-const VIDA = [['agua', 6.6, 10.8], ['postura', 12, 16], ['piscar', 21.6, 25.2]];     // o que ele diz, de quando a quando
+// ---------- Topo: alguém trabalha, o Boo sobe no cantinho, dá um lembrete e desce. Um lembrete de cada vez ----------
+const vida = fantasmas.inicio, fala = $('#fala'), linhas = $$('.vida .folha i');
+let vez = 0, lembrete = null, intervalo = 1.2, escrito = .3;
 function viver(f, agora, dt, parado) {
-  const t = f.dia = ((f.dia ?? (parado ? 6 : 1)) + dt) % 26, x = parado ? 1 : suave(2.2, 6, t) - suave(17, 21, t);   // com "reduzir movimento", só as falas trocam
-  const passo = parado ? 0 : Math.sin(Math.PI * limita((t - 2.2) / 3.8)) - Math.sin(Math.PI * limita((t - 17) / 4));
-  const largura = casa.clientWidth, L = f.tela.clientWidth, anda = -x * (largura - L) * .52;
-  const torto = parado ? 0 : suave(11.4, 12.4, t) * (1 - suave(13.6, 14.3, t)), reto = parado ? 0 : suave(13.6, 14.2, t) * (1 - suave(15, 16, t));
-  const contente = !parado && (f.feliz && agora - f.feliz < 1800 || (t > 9 && t < 10.8));       // bebeu a água, ou ganhou carinho
-  if (!parado && t > 9 && t - dt <= 9) f.feliz = agora;
+  if (!lembrete && (intervalo -= dt) <= 0) {
+    const [texto, tipo] = T.vida[vez++ % T.vida.length];
+    escrever(fala, texto); lembrete = new Espiada(f, tipo);
+  }
+  if (!lembrete) escrito = (escrito + dt / 14) % 1;                 // enquanto ele está lá, a pessoa para de escrever
+  linhas.forEach((l, i) => { l.style.transform = `scaleX(${parado ? 1 : limita(escrito * 6.4 - i)})`; l.style.opacity = parado ? 1 : 1 - suave(.96, 1, escrito); });
+  if (lembrete) {
+    const l = lembrete, antes = l.t;
+    if (parado) { l.t += dt; mola(l.fala, +!l.saindo, 40, 12.6, dt); l.acabou = l.saindo && l.fala.x < .01; } else l.andar(dt);
+    if (l.tipo === 'agua' && antes < 2.4 && l.t >= 2.4 && !parado) f.feliz = agora;       // bebeu a água
+    if (l.t > (l.tipo === 'postura' ? 5.2 : 4.4)) l.saindo = true;
+    fala.style.opacity = limita(l.fala.x); fala.style.transform = parado ? '' : `translateY(${(10 * (1 - l.fala.x)).toFixed(1)}px)`;
+    if (l.acabou) { lembrete = null; intervalo = parado ? .4 : 1.8; f.olhar = null; }
+  }
+  if (parado) new Espiada(f, 'postura').pousar(1, 0); else if (!lembrete) new Espiada(f, 'postura').pousar(0);
+  const contente = !parado && f.feliz && agora - f.feliz < 1800;    // bebeu a água, ou ganhou carinho
   f.energia = (f.energia || 0) + (contente - (f.energia || 0)) * (1 - Math.exp(-dt * 7));
-  f.inclinar = -5 * passo - 13 * torto;
-  f.esticar = (f.feliz && agora - f.feliz < 900 ? f.esticar || 0 : 0) - .1 * torto + .16 * reto;
-  f.olhar = !parado && t > 21.8 ? olharDoPiscar(t - 21.9) + (-1 - olharDoPiscar(3.3)) * suave(25.2, 25.8, t) : null;
-  f.tela.style.transform = `translate(${anda.toFixed(1)}px,${(-4 * Math.abs(passo * Math.sin(t * 5))).toFixed(1)}px)`;
-  const dita = VIDA.find(([, de, ate]) => t > de - .1 && t < ate + .4);
-  if (dita) escrever(fala, T.vida[dita[0]]);
-  const a = dita ? suave(dita[1], dita[1] + .35, t) * (1 - suave(dita[2], dita[2] + .35, t)) : 0, centro = f.tela.offsetLeft + L / 2 + anda, meia = fala.offsetWidth / 2;
-  fala.style.opacity = a; fala.style.transform = `translate(${(limita(centro, meia + 12, largura - meia - 12) - meia).toFixed(1)}px,${(parado ? 0 : 10 * (1 - a)).toFixed(1)}px)`;
 }
 
 // ---------- Quadro a quadro ----------

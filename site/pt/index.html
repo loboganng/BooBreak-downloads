@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script src="/idioma.js"></script>
-<title>BooBreak: o fantasminha que cuida de você</title>
+<title>BooBreak: um fantasminha que te lembra de fazer pausas</title>
 <meta name="claude:search" content="Página do BooBreak, um app de pausas para Mac, Windows e Linux com um fantasminha que mora perto do relógio. Versão beta. Mostra o aviso, a pausa e os lembretes funcionando, deixa fazer uma pausa de 20 segundos na própria página e explica como baixar e abrir. Cores em tons pastel que vão da manhã à noite conforme a rolagem.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="O fantasminha que mora na sua tela e cuida de você. O Boo lembra você de beber água, descansar os olhos e arrumar a postura.">
-<meta property="og:title" content="BooBreak: o fantasminha que cuida de você">
+<meta name="description" content="Um fantasminha que te lembra de fazer pausas, beber água, descansar os olhos e arrumar a postura. Para Mac, Windows e Linux.">
+<meta property="og:title" content="BooBreak: um fantasminha que te lembra de fazer pausas">
 <meta property="og:description" content="Enquanto você cuida do resto, o Boo lembra você de beber água, descansar os olhos e arrumar a postura. Para Mac, Windows e Linux.">
 <meta property="og:site_name" content="BooBreak">
 <meta property="og:type" content="website">
@@ -50,15 +50,15 @@
 
 <main>
 <section class="inicio" id="inicio" data-hora="9.2">
-  <div class="monitor vida" aria-hidden="true">
+  <div class="vida" aria-hidden="true"><div class="monitor">
     <div class="mini-barra"><b>Notas</b><span class="fim">10:24</span></div>
-    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <div class="folha"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <span class="balao" id="fala"></span>
-    <canvas class="fantasma" data-fantasma="inicio"></canvas>
-  </div>
+    <div class="toca"><canvas class="fantasma" data-fantasma="inicio"></canvas></div>
+  </div></div>
   <div class="texto">
-    <h1>O fantasminha que mora na sua tela e cuida de você</h1>
-    <p>O Boo te lembra de beber água, descansar os olhos e arrumar a postura. E sabe esperar quando você está ocupado.</p>
+    <h1>Um fantasminha que te lembra de fazer pausas</h1>
+    <p>O Boo também cuida da sua água, dos seus olhos e da sua postura. E sabe esperar quando você está ocupado.</p>
     <div class="acoes">
       <div class="dupla">
       <a class="botao mac" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download>
@@ -387,7 +387,7 @@
  "continue_": "Pode continuar",
  "copos": "{n} de 8 copos",
  "meta": "Meta do dia fechada",
- "vida": {"agua": "Um gole d’água?", "postura": "Ei, senta direito", "piscar": "Pisque devagar"},
+ "vida": [["Pausa em 20 segundos", "pausa"], ["Um gole d’água?", "agua"], ["Ei, senta direito", "postura"], ["Pisque devagar", "piscar"]],
  "testar": "Testar uma pausa",
  "hora": "Hora da pausa",
  "inspire": "Inspire",
