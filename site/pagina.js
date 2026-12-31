@@ -534,17 +534,28 @@ $$('.botao').forEach(b => b.addEventListener('pointermove', e => {
 // Um toque no fantasminha e ele se espreguiça
 for (const n of ['inicio', 'baixar', 'humor']) fantasmas[n].tela.addEventListener('click', () => { fantasmas[n].feliz = performance.now(); });
 
-// ---------- Modo pet: ele mora no cantinho, dá uma volta e gosta de carinho ----------
+// ---------- Modo pet: uma setinha pega o Boo e solta em outro canto; ele desce devagar e volta andando, como no app ----------
 fantasmas.pet.pousado = true;
 fantasmas.pet.tela.addEventListener('pointerenter', () => { fantasmas.pet.feliz = performance.now(); });
+const telinha = fantasmas.pet.tela.parentElement;
+telinha.insertAdjacentHTML('beforeend', '<svg class="seta" viewBox="0 0 20 28"><path d="M2 2v20l5-4.500 3.500 8 4-1.800-3.500-7.700H18Z"/></svg>');
+const seta = telinha.lastElementChild;
 function andarPet(f, agora, dt, parado) {
-  const contente = !parado && f.feliz && agora - f.feliz < 1800;
+  const contente = !parado && f.feliz && agora - f.feliz < 1800, L = telinha.clientWidth, A = telinha.clientHeight;
   f.energia = (f.energia || 0) + (contente - (f.energia || 0)) * (1 - Math.exp(-dt * 7));
-  if (parado) return;
-  if (!contente) f.volta = ((f.volta || 0) + dt) % 20;          // com carinho, ele para para aproveitar
-  const v = f.volta, x = suave(4, 9, v) - suave(13, 18, v), indo = (v > 4 && v < 9) - (v > 13 && v < 18), anda = indo * Math.sin(Math.PI * ((v - (indo > 0 ? 4 : 13)) / 5));
-  f.inclinar = -5 * anda;
-  f.tela.style.transform = `translate(${(-x * f.tela.parentElement.clientWidth * .48).toFixed(1)}px,${(-3 * Math.abs(anda * Math.sin(v * 5))).toFixed(1)}px)`;
+  let v = f.volta || 0;
+  if (parado) v = 4.1;                                              // com "reduzir movimento", a cena fica parada com ele na mão
+  else if (naTela(telinha) && !(contente && (v < 1 || v > 8))) v = f.volta = (v + dt) % 20;      // com carinho, ele para para aproveitar
+  const leva = suave(2.7, 5.1, v), volta = suave(11, 17, v), solta = suave(5.5, 7.3, v), segura = suave(2.3, 2.6, v) - suave(5.4, 5.7, v);
+  const passo = v > 11 && v < 17 ? Math.sin(Math.PI * (v - 11) / 6) : 0, ida = v > 2.7 && v < 5.1 ? Math.sin(Math.PI * (v - 2.7) / 2.4) : 0;
+  const x = -(leva - volta) * L * .56, y = -suave(2.5, 4.3, v) * (1 - solta) * (A - 118) * .8;
+  f.inclinar = 5 * passo + 9 * ida;
+  if (!contente || y < -1) f.esticar = .1 * segura - (v > 7.1 ? .16 * Math.exp(-(v - 7.1) * 5) * Math.sin((v - 7.1) * 11) : 0);
+  f.tela.style.transform = `translate(${x.toFixed(1)}px,${(y - 3 * Math.abs(passo * Math.sin(v * 5))).toFixed(1)}px)`;
+  // A setinha chega, aperta, leva o Boo e vai embora
+  const longe = 1 - suave(1, 2.2, v), sai = suave(5.9, 7.2, v), naMao = v < 5.5 ? y : -(A - 118) * .8;
+  seta.style.opacity = suave(1, 1.5, v) - suave(6.5, 7.2, v);
+  seta.style.transform = `translate(${((v < 5.5 ? x : -L * .56) - longe * L * .22 + sai * L * .16).toFixed(1)}px,${(naMao - longe * A * .3 + sai * A * .08).toFixed(1)}px) scale(${1 - .16 * segura})`;
 }
 
 // ---------- Topo: alguém trabalha, o Boo sobe no cantinho, dá um lembrete e desce. Um lembrete de cada vez ----------
