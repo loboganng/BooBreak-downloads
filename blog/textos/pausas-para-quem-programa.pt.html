@@ -1,0 +1,44 @@
+par: programar
+slug: pausas-para-quem-programa
+titulo: Pausas para quem programa, sem perder o raciocínio
+curto: Pausas para quem programa
+descricao: Como fazer pausas programando sem perder o fio: quando parar, o que anotar antes, quanto tempo descansar e o que a pesquisa diz sobre pausas curtas.
+cor: tarde
+imagem: espera
+alt: O aviso do BooBreak encolhido no alto da tela dizendo “Termine, eu espero” enquanto a pessoa escreve
+legenda: Enquanto você digita, o Boo espera.
+publicado: 2026-12-30
+atualizado: 2026-12-30
+
+<p class="resposta">Pare num ponto em que seja fácil voltar: depois de um teste passar, enquanto o build roda ou no fim de uma função. Antes de levantar, escreva em uma linha qual é o próximo passo. Use 20 segundos para os olhos várias vezes ao dia e guarde uma pausa de verdade, longe da mesa, para depois das partes difíceis.</p>
+
+<h2>O problema é a hora em que o lembrete chega</h2>
+<p>Quem programa não costuma ser contra descansar. O que incomoda é ser interrompido com cinco coisas na cabeça: o valor da variável, o caso que falta, a função que chama a outra. Um alarme que toca nessa hora custa bem mais que os 20 segundos da pausa.</p>
+<p>Por isso muita gente instala um app de pausas na segunda e desliga na quarta.</p>
+
+<h2>Deixe a volta pronta</h2>
+<p>Antes de sair, deixe um recado para você. Pode ser um comentário no lugar em que parou:</p>
+<pre><code>// próximo: tratar lista vazia e rodar os testes de novo</code></pre>
+<p>Outra saída é deixar um teste falhando de propósito. Quando voltar, ele diz por onde continuar.</p>
+
+<h2>Bons momentos para parar</h2>
+<ul>
+<li>Enquanto o build, a instalação ou a bateria de testes roda.</li>
+<li>Logo depois de um commit.</li>
+<li>Quando você leu a mesma linha três vezes.</li>
+<li>Antes de abrir uma revisão de código grande.</li>
+</ul>
+
+<h2>Pausa curta resolve?</h2>
+<p>Em parte. Uma <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9432722/">análise de 2022 que reuniu 22 amostras</a>, com 2.335 pessoas, olhou para pausas de até dez minutos. Elas ajudaram um pouco na disposição e no cansaço. No desempenho geral, a diferença não foi clara, e nas tarefas que exigem mais da cabeça essas pausas não bastaram.</p>
+<p>Traduzindo para o dia a dia: as pausas curtas valem pelos olhos e pela disposição. Depois de duas horas caçando um bug, você provavelmente precisa de mais que dez minutos, e longe da tela.</p>
+
+<h2>Como isso virou o BooBreak</h2>
+<p>Fizemos o Boo pensando nesse incômodo, e algumas decisões vieram direto dele:</p>
+<ul>
+<li><b>Ele avisa 20 segundos antes.</b> Dá para terminar a linha.</li>
+<li><b>Ele espera você parar de digitar.</b> A pausa só começa depois de uns três segundos sem tecla. O app percebe que há digitação, mas nunca sabe qual tecla foi.</li>
+<li><b>Ele some em chamadas e em tela cheia com apresentação, vídeo ou jogo.</b> A pausa volta depois.</li>
+<li><b>Você tem cinco pulos por dia.</b> Pular sempre foi o jeito mais fácil de desistir das pausas. O número pode mudar, ou o limite pode sair.</li>
+</ul>
+<p>Quem prefere blocos maiores pode usar 25 minutos com pausa de 30 segundos, ou o Pomodoro clássico, 25 por 5. Se quiser ver outras opções, temos uma <a href="/blog/apps-de-pausa/">comparação de apps de pausa</a>.</p>

@@ -10,7 +10,7 @@
     if (quer === aqui) return history.replaceState(null, '', url);
   } else {
     // Buscadores leem as duas páginas como elas são.
-    if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+    if (/bot|crawl|spider|slurp|google-|inspectiontool|lighthouse/i.test(navigator.userAgent)) return;
     try { quer = localStorage.getItem('lingua'); } catch { quer = null; }
     if (quer !== 'pt' && quer !== 'en') quer = /^pt\b/i.test(navigator.languages?.[0] || navigator.language || '') ? 'pt' : 'en';
     if (quer === aqui) return;

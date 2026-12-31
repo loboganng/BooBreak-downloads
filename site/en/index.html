@@ -9,9 +9,10 @@
 <meta name="description" content="The little ghost who looks after you while you do everything else. Boo lives on your computer and reminds you to drink water, rest your eyes and sit up straight.">
 <meta property="og:title" content="BooBreak: the little ghost who looks after you">
 <meta property="og:description" content="While you do everything else, Boo reminds you to drink water, rest your eyes and sit up straight. For Mac, Windows and Linux.">
+<meta property="og:site_name" content="BooBreak">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<!-- Se o site ganhar um domínio próprio, troque boobreak.pages.dev nas duas linhas abaixo (o mesmo na outra língua). -->
+<!-- Se o site ganhar um domínio próprio, troque boobreak.pages.dev nesta página toda, na outra língua, em robots.txt e em blog/gerar.py. -->
 <meta property="og:url" content="https://boobreak.pages.dev/en/">
 <meta property="og:image" content="https://boobreak.pages.dev/midia/compartilhar-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,6 +27,7 @@
 <link rel="alternate" hreflang="en" href="https://boobreak.pages.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://boobreak.pages.dev/en/">
 <link rel="stylesheet" href="../estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebSite", "@id": "https://boobreak.pages.dev/#site", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "inLanguage": ["pt-BR", "en"], "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}, {"@type": "SoftwareApplication", "@id": "https://boobreak.pages.dev/#app", "name": "BooBreak", "url": "https://boobreak.pages.dev/en/", "description": "A little ghost that lives on your computer and reminds you to take breaks, rest your eyes, blink, drink water and sit up straight.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+, Windows 10, Windows 11, Linux", "inLanguage": ["pt-BR", "en"], "image": "https://boobreak.pages.dev/midia/icone.png", "screenshot": "https://boobreak.pages.dev/blog/img/aviso-en.jpg", "downloadUrl": "https://github.com/loboganng/BooBreak-downloads/releases/latest", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
 </head>
 <body>
 <canvas id="membrana" aria-hidden="true"></canvas>
@@ -351,6 +353,7 @@
 
 <footer data-hora="20">
   <span>BooBreak</span>
+  <a href="blog/">Blog</a>
   <a href="#inicio">Back to the start of the day</a>
 </footer>
 <aside class="visita" id="visita" inert>

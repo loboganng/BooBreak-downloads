@@ -1,0 +1,5 @@
+# Imagens e vídeos ficam um dia guardados no navegador de quem visita. Criado em 2026-12-30.
+/midia/*
+  Cache-Control: public, max-age=86400
+/blog/img/*
+  Cache-Control: public, max-age=86400
