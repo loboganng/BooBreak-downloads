@@ -35,7 +35,7 @@ figure img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 
 figcaption{margin-top:12px;font-size:15px}
 li+li{margin-top:10px}
 article ul,article ol{padding-left:1.3em}
-code{font:.92em ui-monospace,Menlo,Consolas,monospace}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 pre{margin:0;padding:18px 20px;border-radius:14px;background:var(--folha);overflow-x:auto}
 .tabela{overflow-x:auto;border-radius:16px;background:var(--folha)}
 table{width:100%;min-width:640px;border-collapse:collapse;font-size:16px;line-height:1.45}

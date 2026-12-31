@@ -6,6 +6,6 @@
 
 ## Blog do site
 
-_Criado em 2026-12-30. Última atualização: 2026-12-30. Estado nesta data: 4 artigos em português e 4 em inglês._
+_Criado em 2026-12-30. Última atualização: 2026-12-30. Estado nesta data: 4 artigos e a página de privacidade, em português e em inglês._
 
-Os textos ficam em `blog/textos`. Depois de mudar ou criar um, rode `python3 blog/gerar.py` na raiz: ele refaz as páginas de `site/blog` e `site/en/blog` e o `site/sitemap.xml`. As instruções estão no começo do `gerar.py`.
+Os artigos ficam em `blog/textos` e a página de privacidade em `blog/paginas`. Depois de mudar ou criar um, rode `python3 blog/gerar.py` na raiz: ele refaz as páginas de `site/blog` e `site/en/blog` e o `site/sitemap.xml`. As instruções estão no começo do `gerar.py`.

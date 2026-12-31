@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade no BooBreak</title>
+<meta name="description" content="O que o BooBreak guarda no seu computador, quando ele se conecta à internet, o que o site mede e como apagar tudo.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://boobreak.pages.dev/privacidade/">
+<link rel="alternate" hreflang="pt" href="https://boobreak.pages.dev/privacidade/">
+<link rel="alternate" hreflang="en" href="https://boobreak.pages.dev/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://boobreak.pages.dev/en/privacy/">
+<meta property="og:site_name" content="BooBreak">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacidade no BooBreak">
+<meta property="og:description" content="O que o BooBreak guarda no seu computador, quando ele se conecta à internet, o que o site mede e como apagar tudo.">
+<meta property="og:url" content="https://boobreak.pages.dev/privacidade/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://boobreak.pages.dev/midia/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9cdf0">
+<link rel="icon" type="image/png" sizes="32x32" href="/midia/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/midia/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/midia/favicon-192.png">
+<link rel="apple-touch-icon" href="/midia/favicon-toque.png">
+<link rel="stylesheet" href="/blog/blog.css">
+<script src="/blog/blog.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebPage", "name": "Privacidade no BooBreak", "url": "https://boobreak.pages.dev/privacidade/", "inLanguage": "pt-BR", "dateModified": "2026-12-30", "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
+</head>
+<body class="manha">
+<header>
+  <a class="marca" href="/" data-lingua="pt">BooBreak</a>
+  <nav aria-label="Seções"><a href="/blog/">Blog</a><a href="/#baixar" data-lingua="pt">Baixar</a></nav>
+  <a class="idioma" href="/en/privacy/" lang="en" hreflang="en">English</a>
+</header>
+<main>
+<article>
+<h1>Privacidade no BooBreak</h1>
+<p class="data">Atualizado em <time datetime="2026-12-30">30 de dezembro de 2026</time></p>
+<p class="resposta">O BooBreak não envia para ninguém o que você faz no computador. Suas preferências e estatísticas ficam guardadas nele. O app não tem anúncios nem ferramentas que acompanhem o seu uso, e só se conecta à internet para procurar e baixar versões novas.</p>
+
+<h2>O que fica guardado no seu computador</h2>
+<ul>
+<li><b>Preferências:</b> os tempos das pausas, os sons, os atalhos, os lembretes ligados e outras escolhas suas.</li>
+<li><b>O seu dia:</b> pausas feitas e puladas, copos d’água e o humor do Boo.</li>
+<li><b>Estatísticas:</b> os totais dos dias anteriores e o tempo na frente da tela, com o nome de cada aplicativo usado. Hoje elas existem no Mac. No Windows e no Linux, chegam com a versão 0.6.0.</li>
+</ul>
+<p>As estatísticas ficam guardadas até você apagar. São arquivos comuns, dentro da sua conta do computador, então quem consegue entrar nela consegue abrir esses arquivos. Nós não temos acesso a eles e não os compartilhamos com ninguém.</p>
+
+<h2>O que o app percebe, e para quê</h2>
+<ul>
+<li><b>Se você está usando o teclado ou o mouse</b>, para esperar você terminar uma frase. Ele não vê o que você escreve nos outros programas. Só reconhece os atalhos do próprio BooBreak e as teclas usadas nas janelas dele.</li>
+<li><b>Se a câmera ou o microfone estão em uso</b>, para não aparecer numa chamada. Ele não acessa imagem nem som.</li>
+<li><b>Qual aplicativo está na frente e se algo ocupa a tela toda</b>, para não interromper um filme ou uma apresentação e para montar as estatísticas. Ele não guarda o título das janelas nem captura a tela.</li>
+<li><b>Seu calendário, só no Mac e só se você ligar essa opção</b>, para respeitar os compromissos. Ele lê os eventos das próximas 24 horas e não guarda nem altera nenhum.</li>
+</ul>
+
+<h2>Quando o app se conecta à internet</h2>
+<p>Uma vez por dia, ele pergunta ao GitHub se há versão nova e, se houver, baixa. Se a busca falhar, pode tentar de novo no mesmo dia. O pedido não leva suas preferências nem suas estatísticas.</p>
+<p>Como em qualquer download, o GitHub vê o endereço de internet (IP) do seu computador e pode devolver cookies dele, que no Mac ficam guardados entre uma busca e outra. O BooBreak não usa esses cookies para nada. Vale a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">política de privacidade do GitHub</a>. Ele também conta quantas vezes cada arquivo foi baixado, e nós só vemos esse total.</p>
+<p>Para desligar a busca, abra as Preferências e desmarque “Procurar atualizações automaticamente”. O resto do app funciona sem internet.</p>
+
+<h2>Como ver, mudar e apagar</h2>
+<p>As preferências mudam dentro do app. As estatísticas aparecem nele e somem quando você escolhe “Apagar tudo”, nas Preferências. Para não deixar nada, saia do app, apague o BooBreak e depois estas pastas e arquivos:</p>
+<ul>
+<li><b>Mac:</b> <code>~/Library/Application Support/local.pausas</code>, <code>~/Library/Preferences/local.pausas.plist</code>, <code>~/Library/Caches/local.pausas</code> e os itens que começam com <code>local.pausas</code> em <code>~/Library/HTTPStorages</code></li>
+<li><b>Windows:</b> <code>%LOCALAPPDATA%\BooBreak</code></li>
+<li><b>Linux:</b> <code>~/.config/boobreak</code> e <code>~/.local/share/boobreak</code></li>
+</ul>
+
+<h2>Este site</h2>
+<p>O site é separado do app. Ele usa o Cloudflare Web Analytics para contar visitas: quais páginas foram abertas, de que país e de que site a pessoa veio, e com que navegador. Nós vemos totais, e não quem visitou. O site não grava cookies. Ele guarda no seu navegador só a língua escolhida e, até você fechar a aba, se dispensou as visitas do Boo.</p>
+<p>O site fica hospedado na Cloudflare, que recebe o endereço IP de quem visita para entregar as páginas. Vale a <a href="https://www.cloudflare.com/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
+
+<h2>Dúvidas e mudanças</h2>
+<p>Se alguma coisa aqui mudar, a data no começo da página muda junto. Para perguntar algo, <a href="https://github.com/loboganng/BooBreak-downloads/issues">escreva na página do projeto no GitHub</a>. Ela é pública, então não coloque dados pessoais.</p>
+</article>
+</main>
+<footer><a href="/" data-lingua="pt">BooBreak</a><a href="/blog/">Blog</a><a href="/privacidade/">Privacidade</a></footer>
+</body>
+</html>

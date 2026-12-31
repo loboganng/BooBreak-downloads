@@ -3,9 +3,10 @@
 
 Uso, na raiz do repositório: python3 blog/gerar.py
 Cada artigo são dois arquivos em blog/textos, <nome>.pt.html e <nome>.en.html, com o mesmo "par".
+As páginas soltas, como a de privacidade, ficam em blog/paginas, com a url no cabeçalho.
 O cabeçalho (chave: valor) vai até a primeira linha vazia; o resto é o texto em HTML.
 Ao mudar um texto, mude também a data em "atualizado". Não edite as páginas geradas.
-Criado em 2026-12-30.
+Criado em 2026-12-30. Atualizado em 2026-12-30: páginas soltas.
 """
 import json
 from datetime import date
@@ -24,13 +25,13 @@ L = {
                titulo='Blog do BooBreak: pausas, olhos e o Boo', h1='Para ler numa pausa',
                descricao='Textos curtos sobre pausas no computador, descanso para os olhos e a vida com um fantasminha na tela.',
                apoio='Textos curtos sobre descansar no meio do trabalho, escritos por quem faz o Boo.',
-               inicio='Início', secoes='Seções', publicado='Publicado em', atualizado='Atualizado em', mais='Continue lendo',
+               privacidade=('Privacidade', '/privacidade/'), secoes='Seções', publicado='Publicado em', atualizado='Atualizado em', mais='Continue lendo',
                chamada='Leve o Boo para casa', chamada_p='Ele lembra você de fazer pausas, piscar e beber água. Para Mac, Windows e Linux, grátis durante a beta.', botao='Baixar o BooBreak'),
     'en': dict(lang='en', og='en_US', base='/en/', blog='/en/blog/', baixar='Download', outra='Português', curta='PT',
                titulo='The BooBreak blog: breaks, eyes and Boo', h1='Something to read on a break',
                descricao='Short reads about computer breaks, resting your eyes and life with a little ghost on your screen.',
                apoio='Short reads about resting in the middle of work, from the people who make Boo.',
-               inicio='Home', secoes='Sections', publicado='Published', atualizado='Updated', mais='Keep reading',
+               privacidade=('Privacy', '/en/privacy/'), secoes='Sections', publicado='Published', atualizado='Updated', mais='Keep reading',
                chamada='Take Boo home', chamada_p='It reminds you to take breaks, blink and drink water. For Mac, Windows and Linux, free during the beta.', botao='Download BooBreak'),
 }
 
@@ -47,6 +48,18 @@ def ler():
     assert {p for p, _ in artigos} == set(ORDEM), 'ORDEM e blog/textos não batem'
     assert all((p, l) in artigos for p in ORDEM for l in L), 'falta uma das línguas'
     return artigos
+
+
+def ler_paginas():
+    paginas = {}
+    for arquivo in sorted((RAIZ / 'blog/paginas').glob('*.html')):
+        lingua = arquivo.suffixes[0][1:]
+        cabeca, corpo = arquivo.read_text('utf-8').split('\n\n', 1)
+        a = dict(linha.split(': ', 1) for linha in cabeca.splitlines())
+        date.fromisoformat(a['atualizado'])
+        paginas[a['par'], lingua] = dict(a, lingua=lingua, corpo=corpo.strip())
+    assert all((p, l) in paginas for p, _ in paginas for l in L), 'falta uma das línguas'
+    return paginas
 
 
 def dia(iso, lingua):
@@ -110,7 +123,7 @@ def pagina(lingua, url, par_url, titulo, descricao, cor, imagem, tipo, ld, miolo
 <main>
 {miolo}
 </main>
-<footer><a href="{t['base']}" data-lingua="{lingua}">BooBreak</a><a href="{t['blog']}">Blog</a></footer>
+<footer><a href="{t['base']}" data-lingua="{lingua}">BooBreak</a><a href="{t['blog']}">Blog</a><a href="{t['privacidade'][1]}">{t['privacidade'][0]}</a></footer>
 </body>
 </html>
 '''
@@ -153,6 +166,18 @@ def artigo(a, artigos):
     return pagina(lingua, a['url'], par['url'], a['titulo'], a['descricao'], a['cor'], imagem, 'article', ld, miolo, extra)
 
 
+def solta(a, paginas):
+    lingua, t = a['lingua'], L[a['lingua']]
+    par = paginas[a['par'], 'en' if lingua == 'pt' else 'pt']
+    miolo = f'''<article>
+<h1>{a['titulo']}</h1>
+<p class="data">{t['atualizado']} <time datetime="{a['atualizado']}">{dia(a['atualizado'], lingua)}</time></p>
+{a['corpo']}
+</article>'''
+    ld = dados(marca(), {'@type': 'WebPage', 'name': a['titulo'], 'url': ORIGEM + a['url'], 'inLanguage': t['lang'], 'dateModified': a['atualizado'], 'publisher': {'@id': f'{ORIGEM}/#marca'}})
+    return pagina(lingua, a['url'], par['url'], a['titulo'], a['descricao'], 'manha', '/midia/compartilhar.jpg' if lingua == 'pt' else '/midia/compartilhar-en.jpg', 'website', ld, miolo)
+
+
 def indice(lingua, artigos):
     t = L[lingua]
     lista = [artigos[p, lingua] for p in ORDEM]
@@ -164,10 +189,11 @@ def indice(lingua, artigos):
     return pagina(lingua, t['blog'], par_url, t['titulo'], t['descricao'], 'manha', '/midia/compartilhar.jpg' if lingua == 'pt' else '/midia/compartilhar-en.jpg', 'website', ld, miolo)
 
 
-def sitemap(artigos):
+def sitemap(artigos, paginas):
     ultimo = max(a['atualizado'] for a in artigos.values())
     pares = [('/', '/en/', INICIO_ATUALIZADO), ('/blog/', '/en/blog/', ultimo)]
     pares += [(artigos[p, 'pt']['url'], artigos[p, 'en']['url'], max(artigos[p, l]['atualizado'] for l in L)) for p in ORDEM]
+    pares += [(paginas[p, 'pt']['url'], paginas[p, 'en']['url'], max(paginas[p, l]['atualizado'] for l in L)) for p in sorted({p for p, _ in paginas})]
     linhas = []
     for pt, en, quando in pares:
         ligas = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGEM}{u}"/>' for h, u in (('pt', pt), ('en', en), ('x-default', en)))
@@ -183,10 +209,12 @@ def gravar(url, texto):
 
 
 if __name__ == '__main__':
-    artigos = ler()
+    artigos, paginas = ler(), ler_paginas()
+    for a in paginas.values():
+        gravar(a['url'], solta(a, paginas))
     for a in artigos.values():
         gravar(a['url'], artigo(a, artigos))
     for lingua in L:
         gravar(L[lingua]['blog'], indice(lingua, artigos))
-    (SITE / 'sitemap.xml').write_text(sitemap(artigos), 'utf-8')
-    print(f'{len(artigos)} artigos, 2 índices e o sitemap')
+    (SITE / 'sitemap.xml').write_text(sitemap(artigos, paginas), 'utf-8')
+    print(f'{len(artigos)} artigos, 2 índices, {len(paginas)} páginas soltas e o sitemap')
