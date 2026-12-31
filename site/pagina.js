@@ -477,11 +477,10 @@ mostrarHumor();
 
 // ---------- Sistema: o botão de baixar e os passos seguem o computador da pessoa, ou o que ela escolher ----------
 const ua = navigator.userAgent, celular = /Android|iPhone|iPad|Mobile/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
-$('#outro-aparelho').hidden = !celular;
 function escolherSistema(so) {
   $$('.dupla').forEach(d => {
     const item = d.querySelector(`.sistemas [data-so=${so}]`), botao = d.querySelector('.botao');
-    d.querySelector('.para').textContent = T.baixarPara[so]; botao.setAttribute('href', item.dataset.arquivo); botao.dataset.so = so;
+    d.querySelector('.para').textContent = item.querySelector('span').firstChild.data; botao.setAttribute('href', item.dataset.arquivo); botao.dataset.so = so;
     d.querySelector('.qual .maca').replaceWith(item.querySelector('.maca').cloneNode(true));
   });
   $('#requisitos').textContent = T.requisitos[so];
@@ -491,15 +490,28 @@ function escolherSistema(so) {
 $$('.sistemas button').forEach(a => a.addEventListener('click', () => escolherSistema(a.dataset.so)));
 $$('[name=so]').forEach(i => i.addEventListener('change', () => escolherSistema(i.value)));
 escolherSistema(celular ? 'mac' : /Windows/.test(ua) ? 'windows' : /Linux|X11/.test(ua) ? 'linux' : 'mac');
-$('#copiar').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText(location.href.split('#')[0]); e.target.textContent = T.copiado; } catch { e.target.replaceWith(location.href.split('#')[0]); }
-});
-// Baixou: o caminho para o próximo passo aparece junto do botão, sem mexer na rolagem
 // O número da versão vem da última publicada (functions/versao.js). Sem resposta, vale o que está no HTML.
 fetch('/versao').then(r => r.ok ? r.json() : null).then(v => {
   if (/^\d+(\.\d+)+$/.test(v?.versao)) $$('[data-versao]').forEach(e => { e.textContent = v.versao; });
 }).catch(() => {});
-$$('.dupla .botao').forEach(a => a.addEventListener('click', () => { a.closest('.acoes, .chamada').querySelector('.baixou').hidden = false; }));
+if (celular) {
+  // No celular não há o que baixar: o botão manda o endereço para o computador, pelo menu de compartilhar ou copiando
+  document.body.classList.add('celular');
+  $$('.dupla .botao').forEach(a => {
+    const acao = a.querySelector('.acao'), endereco = location.href.split('#')[0];
+    acao.textContent = T.enviar; a.querySelector('small').textContent = T.onde;
+    a.removeAttribute('href'); a.removeAttribute('download'); a.setAttribute('role', 'button'); a.tabIndex = 0;
+    const enviar = async () => {
+      try { if (navigator.share) return await navigator.share({ title: 'BooBreak', url: endereco }); } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(endereco); acao.textContent = T.copiado; } catch { acao.textContent = location.host; }
+    };
+    a.addEventListener('click', enviar);
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enviar(); } });
+  });
+} else {
+  // Baixou: o caminho para o próximo passo aparece junto do botão, sem mexer na rolagem
+  $$('.dupla .botao').forEach(a => a.addEventListener('click', () => { a.closest('.acoes, .chamada').querySelector('.baixou').hidden = false; }));
+}
 
 // ---------- Menu de sistemas no botão de baixar ----------
 $$('.qual').forEach(b => {
