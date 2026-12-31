@@ -246,7 +246,6 @@ legend,.campo label{padding:0;margin-bottom:10px;font-weight:600;font-size:16px}
 .chamada .dupla{margin:36px 0 12px}
 .requisitos{font-size:16px;max-width:32em}.requisitos+.requisitos{margin-top:6px}
 .requisitos button{padding:0;min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:.2em;font-weight:600;cursor:pointer}
-.contato{grid-column:1/-1;margin-top:24px}
 .primeira{padding-top:24px}.primeira h2{font-size:clamp(32px,3.9vw,56px)}.primeira h2:focus{outline:0}
 .primeira .opcao{margin-top:26px}.primeira .opcao .maca{width:18px;height:18px}
 .dialogo u{display:block;margin-top:10px;font-size:13px}.marcado::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:4px;background:#4a86c8;vertical-align:-1px}

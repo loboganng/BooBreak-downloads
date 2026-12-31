@@ -628,3 +628,6 @@ function andar(agora) {
 }
 requestAnimationFrame(andar);
 }
+
+// O e-mail só é montado aqui, para os robôs de spam não o lerem no HTML
+document.querySelectorAll('[data-correio]').forEach(a => { const e = a.dataset.correio + '@' + 'gmail.com'; a.textContent = e; a.href = 'mailto:' + e; });
