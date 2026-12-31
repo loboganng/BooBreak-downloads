@@ -278,14 +278,22 @@ function caber() {
 }
 escreverFrase(); addEventListener('resize', caber);
 $('#outra').addEventListener('click', () => {
-  if (calmo.matches) return escreverFrase();
+  if (calmo.matches) { letraDesde = performance.now(); return escreverFrase(); }
   voltas = 0; folga = .15; if (espia) espia.saindo = true;
 });
 const monitor = $('#monitor');
 function animarPostura(agora, dt) {
   const f = fantasmas.postura;
-  if (calmo.matches) { new Espiada(f, 'postura').pousar(1, 0); balao.style.opacity = 1; return; }
-  const r = monitor.getBoundingClientRect(), dentro = r.top < innerHeight * .92 && r.bottom > innerHeight * .15;
+  // Vale a partir da frase, e não da telinha: no celular a telinha fica bem mais embaixo, e a frase esperava parada
+  const dentro = palavra.getBoundingClientRect().top < innerHeight * .8 && monitor.getBoundingClientRect().bottom > innerHeight * .15;
+  if (calmo.matches) {                                              // com "reduzir movimento", nada anda: uma frase dá lugar à outra
+    new Espiada(f, 'postura').pousar(1, 0);
+    let s = (agora - letraDesde) / 1000;
+    if (s > 5) { if (letraDesde && dentro) escreverFrase(); letraDesde = agora; s = 0; }
+    palavra.style.opacity = balao.style.opacity = limita(Math.min(s, 5 - s) / .5);
+    return;
+  }
+  if (!dentro && voltas > 4) { voltas = 0; if (espia) espia.saindo = true; }      // quem volta à seção vê de novo
   if (!espia && dentro && voltas < 5 && (folga -= dt) <= 0) {
     if (voltas++ || letra !== 'torta') { letra = 'cai'; letraDesde = agora; }
     espia = new Espiada(f, 'postura');
@@ -361,7 +369,7 @@ function pintarDia(dt) {
   const dia = escolha && (escolha === 'horario' ? doHorario(horaDaqui()) : { cores: FIXAS[escolha], parte: escolha });
   const alvo = dia ? dia.cores : paleta(hora < 17.5 ? Math.min(hora, 17) : 20), noite = dia ? +(dia.parte === 'noite') : +(hora >= 17.5);
   // Dois filtros em sequência: a cor parte devagar e chega devagar, em cerca de 4 s (mais rápido se a pessoa acabou de escolher)
-  const primeira = !coresNoMeio, k = calmo.matches || primeira ? 1 : 1 - Math.exp(-dt * (performance.now() - ultimaEscolha < 3000 ? 4 : 1.3));
+  const primeira = !coresNoMeio, k = primeira ? 1 : 1 - Math.exp(-dt * (performance.now() - ultimaEscolha < 3000 ? 4 : 1.3));
   coresNoMeio = entre(coresNoMeio || alvo, alvo, k); noiteNoMeio += (noite - noiteNoMeio) * k;
   coresDeAgora = entre(coresDeAgora, coresNoMeio, k); noiteDeAgora += (noiteNoMeio - noiteDeAgora) * k;
   if (r.top < innerHeight && r.bottom > 0) copiarMembrana(previa, previaX);
@@ -532,25 +540,33 @@ const vida = fantasmas.inicio, casa = $('.vida'), fala = $('#fala');
 vida.pousado = true;
 const VIDA = [['agua', 6.6, 10.8], ['postura', 12, 16], ['piscar', 21.6, 25.2]];     // o que ele diz, de quando a quando
 function viver(f, agora, dt, parado) {
-  const t = f.dia = parado ? 8 : ((f.dia ?? 1) + dt) % 26, vai = suave(2.2, 6, t), volta = suave(17, 21, t), x = vai - volta;
+  const t = f.dia = ((f.dia ?? (parado ? 6 : 1)) + dt) % 26, x = parado ? 1 : suave(2.2, 6, t) - suave(17, 21, t);   // com "reduzir movimento", só as falas trocam
   const passo = parado ? 0 : Math.sin(Math.PI * limita((t - 2.2) / 3.8)) - Math.sin(Math.PI * limita((t - 17) / 4));
   const largura = casa.clientWidth, L = f.tela.clientWidth, anda = -x * (largura - L) * .52;
-  const torto = suave(11.4, 12.4, t) * (1 - suave(13.6, 14.3, t)), reto = suave(13.6, 14.2, t) * (1 - suave(15, 16, t));
+  const torto = parado ? 0 : suave(11.4, 12.4, t) * (1 - suave(13.6, 14.3, t)), reto = parado ? 0 : suave(13.6, 14.2, t) * (1 - suave(15, 16, t));
   const contente = !parado && (f.feliz && agora - f.feliz < 1800 || (t > 9 && t < 10.8));       // bebeu a água, ou ganhou carinho
-  if (t > 9 && t - dt <= 9) f.feliz = agora;
+  if (!parado && t > 9 && t - dt <= 9) f.feliz = agora;
   f.energia = (f.energia || 0) + (contente - (f.energia || 0)) * (1 - Math.exp(-dt * 7));
   f.inclinar = -5 * passo - 13 * torto;
   f.esticar = (f.feliz && agora - f.feliz < 900 ? f.esticar || 0 : 0) - .1 * torto + .16 * reto;
-  f.olhar = t > 21.8 ? olharDoPiscar(t - 21.9) + (-1 - olharDoPiscar(3.3)) * suave(25.2, 25.8, t) : null;
+  f.olhar = !parado && t > 21.8 ? olharDoPiscar(t - 21.9) + (-1 - olharDoPiscar(3.3)) * suave(25.2, 25.8, t) : null;
   f.tela.style.transform = `translate(${anda.toFixed(1)}px,${(-4 * Math.abs(passo * Math.sin(t * 5))).toFixed(1)}px)`;
   const dita = VIDA.find(([, de, ate]) => t > de - .1 && t < ate + .4);
   if (dita) escrever(fala, T.vida[dita[0]]);
   const a = dita ? suave(dita[1], dita[1] + .35, t) * (1 - suave(dita[2], dita[2] + .35, t)) : 0, centro = f.tela.offsetLeft + L / 2 + anda, meia = fala.offsetWidth / 2;
-  fala.style.opacity = a; fala.style.transform = `translate(${(limita(centro, meia + 12, largura - meia - 12) - meia).toFixed(1)}px,${(10 * (1 - a)).toFixed(1)}px)`;
+  fala.style.opacity = a; fala.style.transform = `translate(${(limita(centro, meia + 12, largura - meia - 12) - meia).toFixed(1)}px,${(parado ? 0 : 10 * (1 - a)).toFixed(1)}px)`;
 }
 
 // ---------- Quadro a quadro ----------
-let quadro = 0, antes = 0;
+let quadro = 0, antes = 0, ceu = '';
+const barraDoNavegador = $('meta[name=theme-color]');
+document.body.classList.add('viva');
+// A cor atrás da membrana e a da barra do navegador no celular acompanham o dia aos poucos, junto com a página
+function pintarCeu(cores, noite) {
+  const c = css(cores[0].map((v, i) => (v + cores[1][i]) / 2 * (1 - noite * [.42, .6, .34][i])));
+  if (c === ceu) return;
+  ceu = c; document.body.style.backgroundColor = c; barraDoNavegador.content = c;
+}
 function andar(agora) {
   requestAnimationFrame(andar);
   const dt = limita((agora - antes) / 1000, .001, .05); antes = agora;
@@ -561,7 +577,7 @@ function andar(agora) {
   pintarDia(dt);
   andarVisita(dt);
   const cores = coresDeAgora, cor = tons(cores), noite = noiteDeAgora;
-  document.body.classList.toggle('escuro', noite > .5);
+  document.body.classList.toggle('escuro', noite > .5); if (quadro % 4 === 0) pintarCeu(cores, noite);
   const m = Math.floor(hora * 60);
   escrever($('#relogio'), `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
   const falta = Math.ceil(20 - (Date.now() - chegada) / 60000);
