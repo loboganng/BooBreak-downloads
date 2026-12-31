@@ -94,6 +94,8 @@ textarea{caret-color:currentColor}
 .botao:focus-visible{border-radius:30px}.dupla :focus-visible{z-index:2}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;position:relative}.baixou{font-size:16px!important;margin:0!important}.acoes .baixou{position:absolute;top:calc(100% + 16px);left:0}.chamada .baixou{margin:0 0 14px!important}.baixou a{font-weight:600}
 
+.celular :is(.qual,#requisitos){display:none}body.celular .dupla .botao.mac{border-radius:39px;padding-right:28px}
+
 /* Manhã */
 .inicio{min-height:100svh;display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(28px,4vw,64px);align-items:center;padding-block:76px clamp(40px,6vh,72px)}
 .inicio p{font-size:clamp(19px,1.65vw,25px);line-height:1.45;margin:28px 0 32px;max-width:30em}
