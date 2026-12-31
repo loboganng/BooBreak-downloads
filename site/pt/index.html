@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script src="/idioma.js"></script>
+<title>BooBreak: o fantasminha que cuida de você</title>
+<meta name="claude:search" content="Página do BooBreak, um app de pausas para Mac, Windows e Linux com um fantasminha que mora perto do relógio. Versão beta. Mostra o aviso, a pausa e os lembretes funcionando, deixa fazer uma pausa de 20 segundos na própria página e explica como baixar e abrir. Cores em tons pastel que vão da manhã à noite conforme a rolagem.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="O fantasminha que cuida de você enquanto você cuida do resto. O Boo mora no seu computador e lembra você de beber água, descansar os olhos e arrumar a postura.">
+<meta property="og:title" content="BooBreak: o fantasminha que cuida de você">
+<meta property="og:description" content="Enquanto você cuida do resto, o Boo lembra você de beber água, descansar os olhos e arrumar a postura. Para Mac, Windows e Linux.">
+<meta property="og:site_name" content="BooBreak">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<!-- Se o site ganhar um domínio próprio, troque boobreak.pages.dev nas três páginas iniciais (/, /pt/ e /fr/), em robots.txt e em blog/gerar.py. -->
+<meta property="og:url" content="https://boobreak.pages.dev/pt/">
+<meta property="og:image" content="https://boobreak.pages.dev/midia/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9cdf0">
+<link rel="icon" type="image/png" sizes="16x16" href="/midia/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/midia/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/midia/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/midia/favicon-192.png">
+<link rel="apple-touch-icon" href="/midia/favicon-toque.png">
+<link rel="canonical" href="https://boobreak.pages.dev/pt/">
+<link rel="alternate" hreflang="en" href="https://boobreak.pages.dev/">
+<link rel="alternate" hreflang="pt" href="https://boobreak.pages.dev/pt/">
+<link rel="alternate" hreflang="fr" href="https://boobreak.pages.dev/fr/">
+<link rel="alternate" hreflang="x-default" href="https://boobreak.pages.dev/">
+<link rel="stylesheet" href="/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebSite", "@id": "https://boobreak.pages.dev/#site", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "inLanguage": ["en", "pt-BR", "fr"], "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}, {"@type": "SoftwareApplication", "@id": "https://boobreak.pages.dev/#app", "name": "BooBreak", "url": "https://boobreak.pages.dev/pt/", "description": "Fantasminha que mora no computador e lembra você de fazer pausas, descansar os olhos, piscar, beber água e arrumar a postura.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+, Windows 10, Windows 11, Linux", "inLanguage": ["en", "pt-BR", "fr"], "image": "https://boobreak.pages.dev/midia/icone.png", "screenshot": "https://boobreak.pages.dev/blog/img/aviso-pt.jpg", "downloadUrl": "https://github.com/loboganng/BooBreak-downloads/releases/latest", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL"}, "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
+</head>
+<body>
+<canvas id="membrana" aria-hidden="true"></canvas>
+
+<header class="barra">
+  <a class="marca" href="#inicio">BooBreak</a>
+  <nav aria-label="Seções">
+    <a href="#como">Como é</a>
+    <a href="#video">Vídeo</a>
+    <a href="#baixar">Baixar</a>
+  </nav>
+  <button class="icone-da-barra" type="button" data-pausa>
+    <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M2.5 14.2V8.4a6.5 6.5 0 0 1 13 0v5.8c0 2.4-3.6 2.4-4.33.3-.7 2.1-3.63 2.1-4.34 0-.73 2.1-4.33 2.1-4.33-.3Z"/><path d="M5.1 9.3q1 1.3 2 0M10.9 9.3q1 1.3 2 0"/></svg>
+    <span id="falta">Testar uma pausa</span>
+  </button>
+  <details class="idioma"><summary aria-label="Língua: Português"><span class="longo">Português</span><span class="curto">PT</span><svg class="seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.8 6 6.2l4.5-4.4"/></svg></summary><div class="linguas"><a href="/?lingua=en" lang="en" hreflang="en">English</a><a href="/pt/?lingua=pt" lang="pt" hreflang="pt" aria-current="true">Português</a><a href="/fr/?lingua=fr" lang="fr" hreflang="fr">Français</a></div></details>
+  <span class="relogio" id="relogio" aria-hidden="true">09:12</span>
+</header>
+
+<main>
+<section class="inicio" id="inicio" data-hora="9.2">
+  <div class="monitor vida" aria-hidden="true">
+    <div class="mini-barra"><b>Notas</b><span class="fim">10:24</span></div>
+    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <span class="balao" id="fala"></span>
+    <canvas class="fantasma" data-fantasma="inicio"></canvas>
+  </div>
+  <div class="texto">
+    <h1>O fantasminha que cuida de você enquanto você cuida do resto</h1>
+    <p>O Boo mora no seu computador e te lembra de beber água, descansar os olhos e arrumar a postura. E sabe esperar quando você está ocupado.</p>
+    <div class="acoes">
+      <div class="dupla">
+      <a class="botao mac" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download>
+        <svg viewBox="0 0 40 36" aria-hidden="true"><defs><clipPath id="t1"><rect x="4" y="4" width="32" height="20" rx="2"/></clipPath></defs><rect class="fundo" x="2.5" y="2.5" width="35" height="23" rx="3.5"/><path d="M15 33h10M20 26v7"/><g clip-path="url(#t1)"><g class="espia"><path class="corpo" d="M12.5 28V16a7.5 7.5 0 0 1 15 0v12Z"/><path class="olhos" d="M15.6 16.5q1.2 1.5 2.4 0M22 16.5q1.2 1.5 2.4 0"/></g></g></svg>
+        <span><span class="para">Baixar para Mac</span><small>Grátis, versão <span data-versao>0.5.0</span></small></span>
+      </a>
+      <button class="qual" type="button" aria-expanded="false" aria-controls="sistemas1" aria-label="Escolher o sistema"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg class="seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
+      <div class="sistemas" id="sistemas1" hidden>
+        <button type="button" data-so="mac" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Mac<small>macOS 14 ou mais novo</small></span></button>
+        <button type="button" data-so="windows" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.exe"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.500v9.500H2zM12.500 2H22v9.500h-9.500zM2 12.500h9.500V22H2zM12.500 12.500H22V22h-9.500z"/></svg><span>Windows<small>Windows 10 ou 11</small></span></button>
+        <button type="button" data-so="linux" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.AppImage"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500c-3 0-4.700 2.200-4.700 5.200 0 2.300-.5 3.500-1.700 5.300C4.300 14 3.700 15.600 3.900 17.600L2.200 20.300c-.4.700 0 1.400.8 1.600l4.600.9c.9.200 1.700-.3 1.900-1.100h5c.2.800 1 1.300 1.900 1.100l4.600-.9c.8-.2 1.200-.9.8-1.600l-1.700-2.700c.2-2-.4-3.600-1.700-5.600-1.200-1.800-1.700-3-1.700-5.300 0-3-1.700-5.200-4.700-5.200ZM10.200 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM13.800 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM12 8.700l2.100 1.200L12 11.300 9.900 9.900ZM12 12.300c2.500 0 4 2.300 4 4.700 0 1.700-1.700 2.700-4 2.700s-4-1-4-2.700c0-2.400 1.500-4.700 4-4.700Z"/></svg><span>Linux<small>64 bits (x86_64)</small></span></button>
+      </div>
+      </div>
+      <button class="botao leve" type="button" data-pausa>Testar aqui por 20 segundos</button>
+      <p class="baixou" role="status" hidden>Baixou? <a href="#primeira-vez">Veja como abrir pela primeira vez</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="como" data-hora="10.4">
+  <div class="presa">
+    <h2 class="so-leitor">Como é uma pausa</h2>
+    <div class="tela" aria-hidden="true">
+      <div class="mini-barra"><b>Notas</b><span>Arquivo</span><span>Editar</span><span class="fim"><svg viewBox="0 0 18 18"><path d="M2.5 14.2V8.4a6.5 6.5 0 0 1 13 0v5.8c0 2.4-3.6 2.4-4.33.3-.7 2.1-3.63 2.1-4.34 0-.73 2.1-4.33 2.1-4.33-.3Z"/><path d="M5.1 9.3q1 1.3 2 0M10.9 9.3q1 1.3 2 0"/></svg><i id="mini-falta">3m</i></span><span>10:24</span></div>
+      <div class="janela">
+        <div class="sinais"><i></i><i></i><i></i></div>
+        <strong>Planos da semana</strong>
+        <p id="digitado"></p>
+      </div>
+      <div class="aviso" id="aviso">
+        <canvas data-fantasma="aviso"></canvas>
+        <div><b>0:18</b><small>Pausa curta, 20 s</small>
+          <div class="opcoes"><span>Começar agora</span><span>+5 min</span><span>Pular</span></div></div>
+      </div>
+      <div class="pausa-mini" id="pausa-mini">
+        <canvas id="membrana-mini"></canvas>
+        <canvas data-fantasma="mini"></canvas>
+        <b>Olhe para longe</b>
+        <small id="mini-conta">0:20</small>
+      </div>
+    </div>
+    <ol class="legendas">
+      <li>Você está no meio de alguma coisa.</li>
+      <li>Vinte segundos antes, ele avisa. Você começa, adia ou pula.</li>
+      <li>A tela descansa, e você também.</li>
+      <li>Vinte segundos depois, tudo volta como estava.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="beneficios" id="beneficios" data-hora="13.4">
+  <h2>Uma coisa a menos para lembrar</h2>
+  <ul>
+    <li><canvas data-fantasma="b1" aria-hidden="true"></canvas><h3>Seus olhos saem um pouco da tela</h3><p>São 20 segundos a cada 20 minutos, só olhando para longe.</p></li>
+    <li><canvas data-fantasma="b2" aria-hidden="true"></canvas><h3>Seu raciocínio chega ao fim</h3><p>Ele avisa antes, espera a frase e não aparece durante uma chamada.</p></li>
+    <li><canvas data-fantasma="b3" aria-hidden="true"></canvas><h3>O resto fica por conta do Boo</h3><p>Piscar, beber água, endireitar as costas: ele lembra, você só faz.</p></li>
+  </ul>
+</section>
+
+<section class="espera" id="espera" data-hora="14.6">
+  <div class="texto">
+    <h2>Ele espera você terminar a frase</h2>
+    <p>Escreva alguma coisa e pare por três segundos. No app é assim: se a hora chegar no meio de uma ideia, a pausa aguarda.</p>
+    <p>Em chamada, filme, apresentação ou jogo em tela cheia, nada aparece. A pausa volta depois.</p>
+  </div>
+  <div class="teste" id="teste">
+    <div class="sinais" aria-hidden="true"><i></i><i></i><i></i></div>
+    <label for="frase">Sua vez</label>
+    <textarea id="frase" rows="4" spellcheck="false" autocomplete="off"></textarea>
+    <div class="recado">
+      <canvas data-fantasma="espera" aria-hidden="true"></canvas>
+      <span id="recado">Estou por aqui</span>
+    </div>
+  </div>
+</section>
+
+<section class="postura" id="postura" data-hora="16.2">
+  <h2 id="palavra" aria-label="Ei, senta direito"></h2>
+  <div class="texto">
+    <p>Ninguém percebe que está torto. De meia em meia hora, o Boo espia no cantinho da tela, se endireita, e você vai junto.</p>
+    <p>Quer surpresa? Ligue o Boo passeador, e cada vez ele espia de um dos cinco lugares da tela, até de cabeça para baixo.</p>
+    <button class="botao leve" type="button" id="outra">Outra frase</button>
+  </div>
+  <div class="monitor" id="monitor" aria-hidden="true">
+    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <span class="balao" id="balao"></span>
+    <div class="toca"><canvas data-fantasma="postura"></canvas></div>
+  </div>
+</section>
+
+<section class="lembretes" data-hora="16.5">
+  <div class="item">
+    <div class="cartao">
+      <canvas data-fantasma="piscar" aria-hidden="true"></canvas>
+      <b>Pisque devagar</b>
+    </div>
+    <h3>A cada 5 minutos, um lembrete para piscar</h3>
+    <p>O Boo espia na borda da tela, pisca duas vezes, sorri e vai embora sozinho.</p>
+  </div>
+  <div class="item">
+    <div class="cartao agua">
+      <canvas data-fantasma="agua" aria-hidden="true"></canvas>
+      <div><b>Um gole d’água?</b><div class="gotas" id="gotas" aria-hidden="true"></div><small id="copos" role="status">4 de 8 copos</small></div>
+      <button type="button" id="bebi">Bebi</button>
+    </div>
+    <h3>A cada hora, um copo d’água</h3>
+    <p>Um toque em “Bebi” e ele conta para você. Quando a meta do dia fecha, o lembrete para.</p>
+    <p>Mãos no teclado? Com o aviso na tela, <span class="tecla">Control + Option + B</span> no Mac ou <span class="tecla">Ctrl + Alt + B</span> no Windows e no Linux também marca o copo.</p>
+  </div>
+</section>
+
+<section class="humor" id="humor" data-hora="16.7">
+  <div class="texto">
+    <h2>O humor do Boo depende de você</h2>
+    <p>Quem pula uma pausa atrás da outra ganha um Boo cansado, que boceja. Uma pausa feita já melhora a cara dele, e várias seguidas deixam ele animado.</p>
+    <p>São cinco pulos por dia. Dá para mudar esse número ou tirar o limite. Quando eles acabam, você ainda pode adiar ou sair numa urgência.</p>
+  </div>
+  <div class="brinquedo">
+    <canvas data-fantasma="humor" aria-hidden="true"></canvas>
+    <b id="humor-nome" role="status"></b>
+    <span id="humor-pulos"></span>
+    <div><button class="botao" type="button" id="descansar">Fazer a pausa</button><button class="botao leve" type="button" id="pular">Pular</button></div>
+    <button class="novo" type="button" id="novo-dia">Começar outro dia</button>
+  </div>
+</section>
+
+<section class="humor pet" id="pet" data-hora="16.8">
+  <div class="texto">
+    <h2>Deixe o Boo morar na sua tela</h2>
+    <p>Ligue o modo pet e ele fica no cantinho: passeia, cochila e dá os recados de água, postura e piscar. Você arrasta o Boo para onde quiser e faz carinho passando o cursor nele.</p>
+    <p>O modo pet vem desligado. Você liga em Preferências, Lembretes. Funciona no Mac, no Windows e no Linux. As exceções, por enquanto, são GNOME, KDE e Sway com Wayland.</p>
+  </div>
+  <div class="monitor" aria-hidden="true">
+    <div class="folha"><i></i><i></i><i></i><i></i></div>
+    <canvas data-fantasma="pet"></canvas>
+  </div>
+</section>
+
+<section class="jeito" id="jeito" data-hora="16.9">
+  <div class="ajuste">
+    <h2>Deixe do seu jeito</h2>
+    <fieldset><legend>Cores da pausa (mudam esta página também)</legend><div class="opcao cores"><label><input type="radio" name="cor" value="horario" checked><span>Acompanhar o horário</span></label><label><input type="radio" name="cor" value="manha"><span>Manhã</span></label><label><input type="radio" name="cor" value="tarde"><span>Tarde</span></label><label><input type="radio" name="cor" value="noite"><span>Noite</span></label></div><p class="nota" id="nota-cor">As cores seguem o relógio do computador e mudam aos poucos ao longo do dia.</p></fieldset>
+    <fieldset><legend>Ritmo: de quanto em quanto tempo ele chama</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Suave</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Equilibrado</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Intenso</span></label><label><input type="radio" name="ritmo" value="foco25"><span>Foco de 25</span></label><label><input type="radio" name="ritmo" value="pomodoro"><span>Pomodoro clássico</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
+    <div class="campo"><label for="sugestao">Sua própria sugestão para a pausa</label><input id="sugestao" type="text" maxlength="32" autocomplete="off" value="Olhe para longe"></div>
+    <p>Você também ajusta cada tempo, escolhe o som e liga só os lembretes que quiser. A troca de cores e a sugestão própria, por enquanto, são só do Mac.</p>
+  </div>
+  <div class="previa" aria-hidden="true">
+    <canvas id="membrana-previa"></canvas>
+    <canvas data-fantasma="previa"></canvas>
+    <b id="previa-titulo">Olhe para longe</b>
+    <small id="previa-ritmo"></small>
+  </div>
+</section>
+
+<section class="estatisticas" id="estatisticas" data-hora="17.1">
+  <div class="texto">
+    <h2>Veja quanto você descansou</h2>
+    <p>O BooBreak anota as pausas que você fez, as que pulou, os copos d’água e o tempo na frente da tela.</p>
+    <p>Dá para olhar o dia ou a semana e ver em quais aplicativos o tempo foi embora. Por enquanto, só no Mac.</p>
+  </div>
+  <div class="painel">
+    <div class="topo"><canvas data-fantasma="estatisticas" aria-hidden="true"></canvas><b>Estatísticas</b>
+      <div class="abas" role="group" aria-label="Período"><button type="button" data-aba="hoje" aria-pressed="false">Hoje</button><button type="button" data-aba="semana" aria-pressed="true">Semana</button></div></div>
+    <dl id="numeros"></dl>
+    <h3 id="grafico-titulo"></h3>
+    <div class="grafico" id="grafico" role="img"></div>
+    <ul class="chave" id="chave"><li>Feitas</li><li>Puladas</li><li>Longe do Mac</li></ul>
+    <small>Números de exemplo.</small>
+  </div>
+</section>
+
+<section class="noite" id="privacidade" data-hora="18.2">
+  <h2>O que você faz fica no seu computador</h2>
+  <div class="colunas">
+    <p>O BooBreak funciona sem internet e não envia para ninguém o que você faz. Ele só se conecta para procurar e baixar versão nova, e você pode desligar isso.</p>
+    <p>Ele percebe que você está digitando, mas não vê o que você escreve nos outros programas. A única permissão que pode pedir é a do Calendário, no Mac, e só se você quiser.</p>
+  </div>
+</section>
+
+<section class="video" id="video" data-hora="18.8">
+  <h2>Um dia inteiro em um minuto e meio</h2>
+  <video controls preload="none" playsinline poster="/midia/demo-capa.jpg" width="1920" height="1080">
+    <source src="/midia/demo.mp4" type="video/mp4">
+    Seu navegador não abre este vídeo. <a href="/midia/demo.mp4">Baixe o arquivo</a>.
+  </video>
+  <p class="nota-video">As cenas são da versão para Mac.</p>
+</section>
+
+<section class="baixar" id="baixar" data-hora="19.6">
+  <div class="chamada">
+    <h2>Leve o Boo para casa</h2>
+    <div class="dupla grande">
+      <a class="botao mac grande" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download id="baixar-dmg">
+        <svg viewBox="0 0 40 36" aria-hidden="true"><defs><clipPath id="t2"><rect x="4" y="4" width="32" height="20" rx="2"/></clipPath></defs><rect class="fundo" x="2.5" y="2.5" width="35" height="23" rx="3.5"/><path d="M15 33h10M20 26v7"/><g clip-path="url(#t2)"><g class="espia"><path class="corpo" d="M12.5 28V16a7.5 7.5 0 0 1 15 0v12Z"/><path class="olhos" d="M15.6 16.5q1.2 1.5 2.4 0M22 16.5q1.2 1.5 2.4 0"/></g></g></svg>
+        <span><span class="para">Baixar para Mac</span><small>Versão <span data-versao>0.5.0</span></small></span>
+      </a>
+      <button class="qual" type="button" aria-expanded="false" aria-controls="sistemas2" aria-label="Escolher o sistema"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg class="seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
+      <div class="sistemas" id="sistemas2" hidden>
+        <button type="button" data-so="mac" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Mac<small>macOS 14 ou mais novo</small></span></button>
+        <button type="button" data-so="windows" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.exe"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.500v9.500H2zM12.500 2H22v9.500h-9.500zM2 12.500h9.500V22H2zM12.500 12.500H22V22h-9.500z"/></svg><span>Windows<small>Windows 10 ou 11</small></span></button>
+        <button type="button" data-so="linux" data-arquivo="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.AppImage"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500c-3 0-4.700 2.200-4.700 5.200 0 2.300-.5 3.500-1.700 5.300C4.300 14 3.700 15.600 3.900 17.600L2.200 20.300c-.4.700 0 1.400.8 1.600l4.600.9c.9.200 1.700-.3 1.900-1.100h5c.2.800 1 1.300 1.900 1.100l4.600-.9c.8-.2 1.200-.9.8-1.600l-1.700-2.700c.2-2-.4-3.600-1.700-5.600-1.200-1.800-1.700-3-1.700-5.300 0-3-1.700-5.200-4.700-5.200ZM10.200 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM13.800 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM12 8.700l2.100 1.200L12 11.300 9.900 9.900ZM12 12.300c2.500 0 4 2.300 4 4.700 0 1.700-1.700 2.700-4 2.700s-4-1-4-2.700c0-2.400 1.500-4.700 4-4.700Z"/></svg><span>Linux<small>64 bits (x86_64)</small></span></button>
+      </div>
+      </div>
+    <p class="baixou" role="status" hidden>Baixou? <a href="#primeira-vez">Veja como abrir pela primeira vez</a></p>
+    <p class="requisitos" id="requisitos">Para macOS 14 ou mais novo, com chip Apple ou Intel.</p>
+    <p class="requisitos">Grátis durante a beta. Pode ter bugs. Quando sai uma versão nova, ele baixa sozinho e avisa você.</p>
+    <p class="requisitos" id="outro-aparelho" hidden>O BooBreak é para computador. <button type="button" id="copiar">Copiar o endereço para abrir lá</button></p>
+  </div>
+  <canvas class="fantasma" data-fantasma="baixar" aria-hidden="true"></canvas>
+  <!-- CONTATO DA BETA: quando o e-mail existir, troque EMAIL nos dois lugares e tire esta linha de dentro do comentário (o mesmo nas três línguas).
+  <p class="contato">Achou um bug ou teve uma ideia? <a href="mailto:EMAIL">Escreva para EMAIL</a></p>
+  -->
+</section>
+
+<section class="primeira" id="primeira-vez" data-hora="19.9">
+  <h2 tabindex="-1">Como abrir pela primeira vez</h2>
+  <div class="opcao" role="radiogroup" aria-label="Sistema"><label><input type="radio" name="so" value="mac" checked><span><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac</span></label><label><input type="radio" name="so" value="windows"><span><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.500v9.500H2zM12.500 2H22v9.500h-9.500zM2 12.500h9.500V22H2zM12.500 12.500H22V22h-9.500z"/></svg>Windows</span></label><label><input type="radio" name="so" value="linux"><span><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500c-3 0-4.700 2.200-4.700 5.200 0 2.300-.5 3.500-1.700 5.300C4.300 14 3.700 15.600 3.900 17.600L2.200 20.300c-.4.700 0 1.400.8 1.600l4.600.9c.9.200 1.700-.3 1.900-1.100h5c.2.800 1 1.300 1.900 1.100l4.600-.9c.8-.2 1.200-.9.8-1.600l-1.700-2.700c.2-2-.4-3.600-1.700-5.600-1.200-1.800-1.700-3-1.700-5.300 0-3-1.700-5.200-4.700-5.200ZM10.200 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM13.800 5.600a1 1.300 0 1 1 0 2.600 1 1.300 0 0 1 0-2.600ZM12 8.700l2.100 1.200L12 11.300 9.900 9.900ZM12 12.300c2.500 0 4 2.300 4 4.700 0 1.700-1.700 2.700-4 2.700s-4-1-4-2.700c0-2.400 1.500-4.700 4-4.700Z"/></svg>Linux</span></label></div>
+  <div class="passos" data-passos="mac">
+  <p>A Apple ainda não verificou o BooBreak, então o Mac pede que você libere o app. É uma vez só.</p>
+  <ol>
+    <li>
+      <div class="desenho" aria-hidden="true"><img src="/midia/icone.png" alt="" width="76" height="76"><svg viewBox="0 0 44 20"><path d="M2 10h38M32 3l8 7-8 7"/></svg><svg class="pasta" viewBox="0 0 80 64"><path d="M4 12a6 6 0 0 1 6-6h18l7 8h35a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z"/></svg></div>
+      <h3>Arraste para Aplicativos</h3>
+      <p>Abra o arquivo baixado e leve o BooBreak para a pasta.</p>
+    </li>
+    <li>
+      <div class="desenho" aria-hidden="true"><div class="dialogo"><b>“BooBreak” não foi aberto</b><i>OK</i></div></div>
+      <h3>Abra e feche o aviso</h3>
+      <p>O Mac diz que não conseguiu verificar o app. Feche sem mover para o Lixo.</p>
+    </li>
+    <li>
+      <div class="desenho" aria-hidden="true"><div class="ajustes"><b>Privacidade e Segurança</b><span>“BooBreak” foi bloqueado</span><i>Abrir Mesmo Assim</i></div></div>
+      <h3>Libere nos Ajustes</h3>
+      <p>Em Privacidade e Segurança, desça até “Abrir Mesmo Assim” e confirme com sua senha.</p>
+    </li>
+  </ol>
+  <details><summary>Mais sobre o Mac</summary>
+  <p>No macOS 14 é mais curto: clique no app com o botão direito, escolha Abrir e confirme.</p>
+  <p>O botão “Abrir Mesmo Assim” fica nos Ajustes por cerca de uma hora. Se ele sumir, tente abrir o app de novo.</p>
+  <p>O app fala português, inglês e francês.</p>
+  </details>
+  </div>
+  <div class="passos" data-passos="windows" hidden>
+  <p>O BooBreak ainda não tem o certificado que o Windows confere, então pode aparecer um aviso na primeira vez.</p>
+  <ol>
+    <li>
+      <div class="desenho" aria-hidden="true"><img src="/midia/icone.png" alt="" width="76" height="76"></div>
+      <h3>Abra o arquivo</h3>
+      <p>Dê dois cliques no BooBreak.exe que você baixou.</p>
+    </li>
+    <li>
+      <div class="desenho" aria-hidden="true"><div class="dialogo"><b>O Windows protegeu o computador</b><u>Mais informações</u></div></div>
+      <h3>Se aparecer o aviso</h3>
+      <p>Na tela azul, clique em “Mais informações”.</p>
+    </li>
+    <li>
+      <div class="desenho" aria-hidden="true"><div class="dialogo"><b>O Windows protegeu o computador</b><i>Executar assim mesmo</i></div></div>
+      <h3>Libere o app</h3>
+      <p>Clique em “Executar assim mesmo”. O BooBreak se instala sozinho e fica no menu Iniciar.</p>
+    </li>
+  </ol>
+  <details><summary>Mais sobre o Windows</summary>
+  <p>Depois da primeira abertura, você pode apagar o arquivo baixado.</p>
+  <p>Se não encontrar o Boo, clique na setinha ao lado do relógio e arraste o ícone para a barra.</p>
+  <p>Em alguns computadores com Windows 11, uma proteção chamada Smart App Control bloqueia o app sem dar a opção de abrir. Nesse caso o BooBreak ainda não funciona, e a gente não recomenda desligar a proteção por causa dele.</p>
+  <p>Em computadores com chip ARM ainda não foi testado. As estatísticas, a troca de cores, a sugestão própria e os outros atalhos de teclado ainda são só do Mac.</p>
+  </details>
+  </div>
+  <div class="passos" data-passos="linux" hidden>
+  <p>O Linux não costuma bloquear o app. Só é preciso dizer que o arquivo é um programa.</p>
+  <ol>
+    <li>
+      <div class="desenho" aria-hidden="true"><div class="ajustes"><b>Propriedades</b><span class="marcado">Executar como programa</span></div></div>
+      <h3>Deixe executar</h3>
+      <p>Nas propriedades do BooBreak.AppImage, ligue a opção de executar como programa.</p>
+    </li>
+    <li>
+      <div class="desenho" aria-hidden="true"><img src="/midia/icone.png" alt="" width="76" height="76"></div>
+      <h3>Abra o arquivo</h3>
+      <p>Dê dois cliques nele. O BooBreak se instala sozinho e fica no menu de aplicativos.</p>
+    </li>
+    <li>
+      <div class="desenho" aria-hidden="true"><div class="relogio-do-pc"><svg viewBox="0 0 18 18"><path d="M2.5 14.2V8.4a6.5 6.5 0 0 1 13 0v5.8c0 2.4-3.6 2.4-4.33.3-.7 2.1-3.63 2.1-4.34 0-.73 2.1-4.33 2.1-4.33-.3Z"/><path d="M5.1 9.3q1 1.3 2 0M10.9 9.3q1 1.3 2 0"/></svg><b>09:12</b></div></div>
+      <h3>Encontre o Boo</h3>
+      <p>As boas-vindas abrem e mostram onde ele mora.</p>
+    </li>
+  </ol>
+  <details><summary>Mais sobre o Linux</summary>
+  <p>Depois da primeira abertura, você pode apagar o arquivo baixado.</p>
+  <p>No GNOME, o ícone na barra depende da extensão AppIndicator. Sem ela o ícone não aparece, e você chega às preferências abrindo o app de novo.</p>
+  <p>Se o seu sistema usa Wayland, o BooBreak precisa do XWayland. Se o arquivo não abrir por falta do FUSE, rode no terminal, na pasta dele: <code>./BooBreak.AppImage --appimage-extract-and-run</code></p>
+  <p>Testado no Arch Linux. No GNOME, no KDE e no Fedora ainda não foi testado. No Wayland, fora do Hyprland, você cria o atalho da água nas configurações do sistema; as preferências do app mostram como.</p>
+  <p>O modo pet funciona no Hyprland e no X11 com efeitos visuais ligados. No Hyprland, clicar no Boo e arrastar ainda não funcionam. As estatísticas, a troca de cores, a sugestão própria e os outros atalhos de teclado ainda são só do Mac.</p>
+  </details>
+  </div>
+</section>
+</main>
+
+<footer data-hora="20">
+  <span>BooBreak</span>
+  <a href="/pt/blog/">Blog</a>
+  <a href="/pt/privacidade/">Privacidade</a>
+  <a href="#inicio">Voltar ao começo do dia</a>
+</footer>
+<aside class="visita" id="visita" inert>
+  <p><span id="visita-texto"></span><button type="button" id="visita-fechar" aria-label="Não aparecer mais" title="Não aparecer mais"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></p>
+  <div class="toca"><canvas data-fantasma="visita" aria-hidden="true"></canvas></div>
+</aside>
+
+<dialog id="pausa" aria-labelledby="pausa-titulo">
+  <div class="roda">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97"/><circle id="anel" cx="100" cy="100" r="97" pathLength="1"/></svg>
+    <canvas data-fantasma="pausa" aria-hidden="true"></canvas>
+  </div>
+  <p id="folego">Inspire</p>
+  <h2 id="pausa-titulo" tabindex="-1">Olhe para longe</h2>
+  <p id="pausa-texto">Deixe o olhar ir até o ponto mais distante que encontrar.</p>
+  <p id="conta">0:20</p>
+  <button class="botao leve" type="button" id="sair">Pular</button>
+</dialog>
+
+<script type="application/json" id="textos">
+{
+ "aqui": "Estou por aqui",
+ "espero": "Termine, eu espero",
+ "longe": "Olhe para longe",
+ "continue_": "Pode continuar",
+ "copos": "{n} de 8 copos",
+ "meta": "Meta do dia fechada",
+ "vida": {"agua": "Um gole d’água?", "postura": "Ei, senta direito", "piscar": "Pisque devagar"},
+ "testar": "Testar uma pausa",
+ "hora": "Hora da pausa",
+ "inspire": "Inspire",
+ "solte": "Solte o ar",
+ "longeTexto": "Deixe o olhar ir até o ponto mais distante que encontrar.",
+ "fim": "Foi só isso",
+ "fimTexto": "Vinte segundos. No computador, ele lembra por você.",
+ "voltar": "Voltar para a página",
+ "pular": "Pular",
+ "copiado": "Endereço copiado",
+ "cena": "Revisar a apresentação antes de quinta e separar as imagens que ainda faltam. A abertura está longa demais: dá para cortar o segundo bloco e ir direto ao exemplo.",
+ "demo": "Só mais este parágrafo e eu paro, prometo",
+ "ritmos": {"suave": "a cada 40 min", "equilibrado": "a cada 20 min", "intenso": "a cada 15 min", "foco25": "a cada 25 min", "pomodoro": "a cada 25 min"},
+ "segue": "As cores seguem o relógio do computador e mudam aos poucos: céu claro de manhã, sálvia e areia à tarde, âmbar e ameixa à noite. No seu relógio agora ({h}), o app usa o fundo da {parte}.",
+ "fixa": "O fundo fica nas cores da {parte} a qualquer hora.",
+ "partes": {"manha": "manhã", "tarde": "tarde", "noite": "noite"},
+ "visitas": [["Oi! No app é assim", "postura"], ["Pisque devagar", "piscar"], ["Ei, senta direito", "postura"]],
+ "baixarPara": {"mac": "Baixar para Mac", "windows": "Baixar para Windows", "linux": "Baixar para Linux"},
+ "requisitos": {"mac": "Para macOS 14 ou mais novo, com chip Apple ou Intel.", "windows": "Para Windows 10 ou 11 de 64 bits (x64), cerca de 76 MB.", "linux": "Para Linux de 64 bits (x86_64), cerca de 42 MB."},
+ "humores": {"cansado": "O Boo está com soninho", "sereno": "O Boo está tranquilo", "animado": "O Boo está cheio de energia"},
+ "pulos": ["Os pulos de hoje acabaram", "1 pulo sobrando hoje", "{n} pulos sobrando hoje"],
+ "urgente": "É urgente", "pularBotao": "Pular",
+ "notaRitmo": "Uma pausa {cada}. Em duas horas de trabalho, são {c} curtas de {d} e {l} de {e} minutos.",
+ "segundos": "{n} segundos", "minutos": "{n} minutos", "longas": ["", "1 longa", "2 longas"], "agora": "agora", "duasHoras": "2 h",
+ "est": {
+  "nomes": ["Tempo ativo", "Pausas feitas", "Puladas", "Copos d’água"],
+  "hoje": {"numeros": ["4 h 06 min", "13", "2", "3"], "titulo": "Tempo ativo por hora, em minutos", "rotulos": ["8h", "9h", "10h", "11h", "12h", "13h", "14h", "15h", "16h"], "barras": [[35], [22], [33], [20], [0], [41], [29], [39], [27]]},
+  "semana": {"numeros": ["23 h 50 min", "77", "10", "27"], "titulo": "Pausas por dia", "rotulos": ["seg.", "ter.", "qua.", "qui.", "sex."], "barras": [[16, 2, 2], [17, 3, 2], [13, 2, 1], [16, 2, 2], [15, 1, 3]]}
+ },
+ "frases": ["Ei, senta direito", "Relaxa os ombros", "Coluna reta", "Desencurva aí", "Arruma a postura", "Postura de camarão, hein", "Endireite-se"]
+}
+</script>
+<script src="/pagina.js"></script>
+</body>
+</html>
