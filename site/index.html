@@ -9,9 +9,10 @@
 <meta name="description" content="O fantasminha que cuida de você enquanto você cuida do resto. O Boo mora no seu computador e lembra você de beber água, descansar os olhos e arrumar a postura.">
 <meta property="og:title" content="BooBreak: o fantasminha que cuida de você">
 <meta property="og:description" content="Enquanto você cuida do resto, o Boo lembra você de beber água, descansar os olhos e arrumar a postura. Para Mac, Windows e Linux.">
+<meta property="og:site_name" content="BooBreak">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<!-- Se o site ganhar um domínio próprio, troque boobreak.pages.dev nas duas linhas abaixo (o mesmo na outra língua). -->
+<!-- Se o site ganhar um domínio próprio, troque boobreak.pages.dev nesta página toda, na outra língua, em robots.txt e em blog/gerar.py. -->
 <meta property="og:url" content="https://boobreak.pages.dev/">
 <meta property="og:image" content="https://boobreak.pages.dev/midia/compartilhar.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,6 +27,7 @@
 <link rel="alternate" hreflang="en" href="https://boobreak.pages.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://boobreak.pages.dev/en/">
 <link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebSite", "@id": "https://boobreak.pages.dev/#site", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "inLanguage": ["pt-BR", "en"], "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}, {"@type": "SoftwareApplication", "@id": "https://boobreak.pages.dev/#app", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "description": "Fantasminha que mora no computador e lembra você de fazer pausas, descansar os olhos, piscar, beber água e arrumar a postura.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14+, Windows 10, Windows 11, Linux", "inLanguage": ["pt-BR", "en"], "image": "https://boobreak.pages.dev/midia/icone.png", "screenshot": "https://boobreak.pages.dev/blog/img/aviso-pt.jpg", "downloadUrl": "https://github.com/loboganng/BooBreak-downloads/releases/latest", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL"}, "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
 </head>
 <body>
 <canvas id="membrana" aria-hidden="true"></canvas>
@@ -351,6 +353,7 @@
 
 <footer data-hora="20">
   <span>BooBreak</span>
+  <a href="blog/">Blog</a>
   <a href="#inicio">Voltar ao começo do dia</a>
 </footer>
 <aside class="visita" id="visita" inert>
