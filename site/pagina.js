@@ -237,30 +237,30 @@ function lerHora() {
 }
 new ResizeObserver(medir).observe(document.body); medir();
 
-const TEXTO = T.cena;
-const digitado = $('#digitado'), aviso = $('#aviso'), pausaMini = $('#pausa-mini'), legendas = $$('.legendas li');
-const mini = $('#membrana-mini'), miniX = mini.getContext('2d');
 function copiarMembrana(tela, x) {
   const W = Math.round(tela.clientWidth * .75), H = Math.round(tela.clientHeight * .75);
   if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
   if (gl) x.drawImage(gl.canvas, 0, 0, W, H); else { x.fillStyle = css(coresDeAgora[1]); x.fillRect(0, 0, W, H); }
 }
-let passo = 0, escritas = 24;                // a cena vai atrás da rolagem com calma, e o texto nunca passa da velocidade de quem digita
-function animarCena(dt) {
-  const alvo = limita((scrollY - topo(cena)) / (cena.offsetHeight - innerHeight));
-  passo = calmo.matches ? alvo : passo + (alvo - passo) * (1 - Math.exp(-dt * 6));
-  const p = passo, letrasAte = 24 + (TEXTO.length - 24) * limita(p / .46);
-  escritas = calmo.matches ? letrasAte : escritas + limita(letrasAte - escritas, -90 * dt, 34 * dt);
-  escrever(digitado, TEXTO.slice(0, Math.round(escritas)));
-  const a = suave(.2, .28, p) * (1 - suave(.48, .53, p)), z = suave(.5, .62, p) * (1 - suave(.84, .94, p));
-  aviso.style.opacity = calmo.matches ? a : limita(a * 1.6);
-  aviso.style.transform = calmo.matches ? '' : `translateY(${(a - 1) * 12}%) scale(${.35 + .65 * a})`;
-  pausaMini.style.clipPath = 'none'; pausaMini.style.opacity = z;   // a pausa entra e sai em fade, como no app
-  $('#mini-falta').textContent = p < .2 ? '2m' : p < .5 ? '18s' : p < .9 ? '' : '20m';
-  $('#mini-conta').textContent = '0:' + String(Math.round(20 * (1 - limita((p - .58) / .26)))).padStart(2, '0');
-  const n = p < .2 ? 0 : p < .52 ? 1 : p < .88 ? 2 : 3;
+
+// ---------- O app em dez segundos: toca sozinho, mudo, enquanto está à vista; as legendas são da página, na língua dela ----------
+const clipe = $('#clipe'), parar = $('#parar'), legendas = $$('.legendas li'), TEMPOS = [0, 2.1, 4, 7.7];
+const quieto = () => calmo.matches || navigator.connection?.saveData;
+let parou = false, clipeVisto = false, inteiro = false;
+const tocar = () => { if (clipeVisto && !parou && !quieto()) clipe.play().catch(() => {}); else clipe.pause(); };
+new IntersectionObserver(es => { clipeVisto = es.at(-1).isIntersecting; if (!inteiro) tocar(); else if (!clipeVisto) clipe.pause(); }, { threshold: .3 }).observe(clipe);
+parar.addEventListener('click', () => { if (clipe.paused) { parou = false; clipe.play(); } else { parou = true; clipe.pause(); } });
+for (const e of ['play', 'pause']) clipe.addEventListener(e, () => parar.setAttribute('aria-pressed', clipe.paused));
+parar.setAttribute('aria-pressed', true);
+$('#inteiro').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); inteiro = true;
+  clipe.innerHTML = ''; clipe.src = e.currentTarget.href; clipe.loop = clipe.muted = false; clipe.controls = true;
+  parar.hidden = $('#legendas').hidden = true; e.currentTarget.closest('p').hidden = true; clipe.play().catch(() => {}); clipe.focus();
+});
+function legendar() {
+  const t = clipe.currentTime || (clipe.paused ? 5.6 : 0), n = TEMPOS.findLastIndex(x => t >= x);       // parado, a legenda é a da capa
   legendas.forEach((l, i) => l.classList.toggle('agora', i === n));
-  if (z > 0) copiarMembrana(mini, miniX);
 }
 
 // ---------- Postura: ele sobe devagar pela tela, se estica e segue para cima, como no Mac; a frase se endireita com ele ----------
@@ -434,7 +434,7 @@ function andarPausa(agora) {
 const visita = $('#visita'), falaDaVisita = $('#visita p'); let ronda = null, quantas = 0, faltaVisita = 16, sobre = false, semVisitas = false;
 try { semVisitas = sessionStorage.getItem('semVisitas') === '1'; } catch {}
 const naTela = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; };
-const ocupada = () => pausa.open || document.activeElement?.matches('input[type=text],textarea') || naTela($('#inicio')) || naTela(cena) || naTela(postura) || naTela($('#pet'));
+const ocupada = () => pausa.open || document.activeElement?.matches('input[type=text],textarea') || naTela($('#inicio')) || naTela(cena) || naTela(postura) || naTela($('#pet')) || naTela($('#duvidas'));
 const cobriria = () => $$('main :is(a,button,input,textarea,video)').some(el => { const r = el.getBoundingClientRect(); return r.width && r.bottom > innerHeight - 90 && r.top < innerHeight && r.right > innerWidth - 340; });   // não chega por cima de um botão
 function recolher() {
   if (visita.contains(document.activeElement)) document.activeElement.blur();
@@ -483,7 +483,8 @@ function escolherSistema(so) {
     d.querySelector('.para').textContent = item.querySelector('span').firstChild.data; botao.setAttribute('href', item.dataset.arquivo); botao.dataset.so = so;
     d.querySelector('.qual .maca').replaceWith(item.querySelector('.maca').cloneNode(true));
   });
-  $('#requisitos').textContent = T.requisitos[so];
+  $('#requisitos').textContent = T.requisitos[so]; $('#beta').textContent = T.beta[so];
+  $('.porque').hidden = !T.motivo[so]; $('#motivo').textContent = T.motivo[so] || '';
   $$('[data-passos]').forEach(p => { p.hidden = p.dataset.passos !== so; });
   $(`[name=so][value=${so}]`).checked = true;
 }
@@ -497,7 +498,7 @@ fetch('/versao').then(r => r.ok ? r.json() : null).then(v => {
 if (celular) {
   // No celular não há o que baixar: o botão manda o endereço para o computador, pelo menu de compartilhar ou copiando
   document.body.classList.add('celular');
-  $('.gratis').textContent = $('.gratis').textContent.split(',')[0] + '. ' + T.onde; $('#requisitos').textContent = T.onde + '.';
+  $('#beta').textContent = T.beta.celular; $('.porque').hidden = true; $('#requisitos').textContent = T.onde + '.';
   $$('.dupla .botao').forEach(a => {
     const acao = a.querySelector('.acao'), endereco = location.href.split('#')[0];
     acao.textContent = T.enviar; a.querySelector('.so-leitor').remove();
@@ -523,10 +524,12 @@ $$('.qual').forEach(b => {
   b.parentElement.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { abrir(false); b.focus(); } });
 });
 
-// ---------- Menu de línguas: fecha com um clique fora ou com Esc ----------
-const linguas = $('.idioma');
-addEventListener('pointerdown', e => { if (!linguas.contains(e.target)) linguas.open = false; });
-linguas.addEventListener('keydown', e => { if (e.key === 'Escape' && linguas.open) { linguas.open = false; linguas.firstElementChild.focus(); } });
+// ---------- Menu de línguas e "Por quê?": fecham com um clique fora ou com Esc ----------
+for (const m of [$('.idioma'), $('.porque')]) {
+  addEventListener('pointerdown', e => { if (!m.contains(e.target)) m.open = false; });
+  m.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.firstElementChild.focus(); } });
+}
+$('.porque a').addEventListener('click', () => { $('.porque').open = false; });
 
 // ---------- Botões: a luz acompanha o cursor ----------
 $$('.botao').forEach(b => b.addEventListener('pointermove', e => {
@@ -608,7 +611,7 @@ function andar(agora) {
   const falta = Math.ceil(20 - (Date.now() - chegada) / 60000);
   escrever($('#falta'), falta > 0 ? T.testar : T.hora);
   if (quadro++ % 2 === 0 || Math.abs(noite - Math.round(noite)) > .01) pintar(t * 1.6, folego, noite, cores);   // a membrana é lenta: 30 quadros bastam
-  if (!inicioDaPausa) { animarCena(dt); animarPostura(agora, dt); }
+  if (!inicioDaPausa) { legendar(); animarPostura(agora, dt); }
   for (const [nome, f] of Object.entries(fantasmas)) {
     if (!f.visivel || (inicioDaPausa && nome !== 'pausa')) continue;
     f.folego = nome === 'pausa' ? folego : folegoLivre;

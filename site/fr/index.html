@@ -37,7 +37,7 @@
   <a class="marca" href="#inicio">BooBreak</a>
   <nav aria-label="Sections">
     <a href="#como">Comment ça marche</a>
-    <a href="#video">Vidéo</a>
+    <a href="#duvidas">Questions</a>
     <a href="#baixar">Télécharger</a>
   </nav>
   <button class="icone-da-barra" type="button" data-pausa>
@@ -63,7 +63,7 @@
       <div class="dupla">
       <a class="botao mac" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download>
         <svg viewBox="0 0 40 36" aria-hidden="true"><defs><clipPath id="t1"><rect x="4" y="4" width="32" height="20" rx="2"/></clipPath></defs><rect class="fundo" x="2.5" y="2.5" width="35" height="23" rx="3.5"/><path d="M15 33h10M20 26v7"/><g clip-path="url(#t1)"><g class="espia"><path class="corpo" d="M12.5 28V16a7.5 7.5 0 0 1 15 0v12Z"/><path class="olhos" d="M15.6 16.5q1.2 1.5 2.4 0M22 16.5q1.2 1.5 2.4 0"/></g></g></svg>
-        <span><span class="acao">Télécharger</span><span class="so-leitor"> pour <span class="para">Mac</span></span></span>
+        <span><span class="acao">Rencontrez Boo</span><span class="so-leitor"> (télécharger pour <span class="para">Mac</span>)</span></span>
       </a>
       <button class="qual" type="button" aria-expanded="false" aria-controls="sistemas1" aria-label="Choisir votre système"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg class="seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
       <div class="sistemas" id="sistemas1" hidden>
@@ -73,49 +73,33 @@
       </div>
       </div>
       <button class="botao leve" type="button" data-pausa>Essayer ici pendant 20 secondes</button>
-      <p class="gratis">Gratuit, version <span data-versao>0.7.0</span></p>
+      <div class="gratis"><span id="beta">Téléchargement immédiat. Bêta gratuite. La première fois, le Mac vous demande d’autoriser l’app.</span> <details class="porque"><summary>Pourquoi ?</summary><div><p id="motivo">Apple n’a pas encore vérifié BooBreak, et le Mac le signale à chaque fois que c’est le cas. Vous l’autorisez une seule fois, dans les Réglages.</p><a href="#primeira-vez">Voir les étapes</a></div></details></div>
       <p class="baixou" role="status" hidden>Le fichier est là ? <a href="#primeira-vez">Voir comment l’ouvrir la première fois</a></p>
     </div>
   </div>
 </section>
 
-<section class="cena" id="como" data-hora="10.4">
-  <div class="presa">
-    <h2 class="so-leitor">À quoi ressemble une pause</h2>
-    <div class="tela" aria-hidden="true">
-      <div class="mini-barra"><b>Notes</b><span>Fichier</span><span>Édition</span><span class="fim"><svg viewBox="0 0 18 18"><path d="M2.5 14.2V8.4a6.5 6.5 0 0 1 13 0v5.8c0 2.4-3.6 2.4-4.33.3-.7 2.1-3.63 2.1-4.34 0-.73 2.1-4.33 2.1-4.33-.3Z"/><path d="M5.1 9.3q1 1.3 2 0M10.9 9.3q1 1.3 2 0"/></svg><i id="mini-falta">3m</i></span><span>10:24</span></div>
-      <div class="janela">
-        <div class="sinais"><i></i><i></i><i></i></div>
-        <strong>Projets de la semaine</strong>
-        <p id="digitado"></p>
-      </div>
-      <div class="aviso" id="aviso">
-        <canvas data-fantasma="aviso"></canvas>
-        <div><b>0:18</b><small>Pause courte, 20 s</small>
-          <div class="opcoes"><span>Commencer</span><span>+5 min</span><span>Passer</span></div></div>
-      </div>
-      <div class="pausa-mini" id="pausa-mini">
-        <canvas id="membrana-mini"></canvas>
-        <canvas data-fantasma="mini"></canvas>
-        <b>Regardez au loin</b>
-        <small id="mini-conta">0:20</small>
-      </div>
-    </div>
-    <ol class="legendas">
-      <li>Vous êtes en plein travail.</li>
-      <li>Vingt secondes avant, il vous prévient. Commencez, reportez ou passez.</li>
-      <li>L’écran se repose, et vous aussi.</li>
-      <li>Vingt secondes plus tard, tout est revenu à sa place.</li>
-    </ol>
+<section class="clipe" id="como" data-hora="10.4">
+  <h2>L’app en dix secondes</h2>
+  <div class="quadro">
+    <video id="clipe" muted loop playsinline preload="none" poster="/midia/trecho-en-capa.jpg" width="1228" height="690" aria-describedby="legendas"><source src="/midia/trecho-en.webm" type="video/webm"><source src="/midia/trecho-en.mp4" type="video/mp4"></video>
+    <button type="button" id="parar" aria-label="Mettre la vidéo en pause" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pausar" d="M6.500 4.500v11M13.500 4.500v11"/><path class="tocar" d="M7 4.500v11l9-5.500Z"/></svg></button>
   </div>
+  <ol class="legendas" id="legendas">
+    <li>Avant la pause, Boo vous prévient.</li>
+    <li>Si vous êtes en train d’écrire, il attend.</li>
+    <li>Puis l’écran s’assombrit, et vous regardez au loin.</li>
+    <li>Vingt secondes plus tard, vous reprenez.</li>
+  </ol>
+  <p class="nota-video"><a href="/midia/demo-en.mp4" id="inteiro">Voir la vidéo entière, en anglais, avec le son (1 min 30)</a>. Images de la version Mac, en anglais.</p>
 </section>
 
 <section class="beneficios" id="beneficios" data-hora="13.4">
-  <h2>Une chose de moins à retenir</h2>
+  <h2>Pourquoi Boo plutôt qu’un minuteur ?</h2>
   <ul>
-    <li><canvas data-fantasma="b1" aria-hidden="true"></canvas><h3>Vos yeux quittent l’écran</h3><p>Vingt secondes toutes les 20 minutes, juste pour regarder au loin.</p></li>
-    <li><canvas data-fantasma="b2" aria-hidden="true"></canvas><h3>Vous gardez le fil de vos idées</h3><p>Il prévient, attend la fin de votre phrase et reste discret pendant les appels.</p></li>
-    <li><canvas data-fantasma="b3" aria-hidden="true"></canvas><h3>Boo s’occupe du reste</h3><p>Cligner des yeux, boire, se redresser : il y pense, vous n’avez qu’à le faire.</p></li>
+    <li><canvas data-fantasma="b1" aria-hidden="true"></canvas><h3>Il vous laisse finir votre phrase</h3><p>Un minuteur sonne en pleine idée. Boo prévient avant et, si vous écrivez, il attend.</p></li>
+    <li><canvas data-fantasma="b2" aria-hidden="true"></canvas><h3>Il sait quand ne pas se montrer</h3><p>Pendant un appel, un film, une présentation ou un jeu en plein écran, rien n’apparaît. La pause vient après.</p></li>
+    <li><canvas data-fantasma="b3" aria-hidden="true"></canvas><h3>Il s’occupe du reste</h3><p>L’eau, la posture, les yeux, l’heure du coucher. Un minuteur ne fait que compter les minutes.</p></li>
   </ul>
 </section>
 
@@ -123,7 +107,6 @@
   <div class="texto">
     <h2>Il attend la fin de votre phrase</h2>
     <p>Écrivez quelque chose, puis arrêtez-vous trois secondes. L’app fait pareil : si la pause arrive au milieu d’une idée, elle patiente.</p>
-    <p>En appel, ou devant un film, une présentation ou un jeu en plein écran, rien ne s’affiche. La pause revient plus tard.</p>
   </div>
   <div class="teste" id="teste">
     <div class="sinais" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -190,7 +173,7 @@
   <div class="texto">
     <h2>Laissez Boo vivre sur votre écran</h2>
     <p>Activez le mode compagnon et Boo s’installe dans un coin : il se promène, fait la sieste et vous apporte les rappels d’eau, de posture et de clignement. Déplacez-le où vous voulez, et passez le curseur sur lui pour le caresser.</p>
-    <p>Le mode compagnon est désactivé par défaut. Activez-le dans la partie Rappels des réglages de l’app. Il fonctionne sur Mac, Windows et Linux, sauf, pour l’instant, sur KDE et Sway avec Wayland.</p>
+    <p>Le mode compagnon est désactivé par défaut. Activez-le dans les réglages de l’app. Il fonctionne sur Mac, Windows et Linux. Sous Linux avec Wayland, pour l’instant, seulement sur GNOME et Hyprland.</p>
   </div>
   <div class="monitor" aria-hidden="true">
     <div class="folha"><i></i><i></i><i></i><i></i></div>
@@ -202,9 +185,9 @@
   <div class="ajuste">
     <h2>À votre façon</h2>
     <fieldset><legend>Couleurs de la pause (elles changent aussi cette page)</legend><div class="opcao cores"><label><input type="radio" name="cor" value="horario" checked><span>Selon l’heure</span></label><label><input type="radio" name="cor" value="manha"><span>Matin</span></label><label><input type="radio" name="cor" value="tarde"><span>Après-midi</span></label><label><input type="radio" name="cor" value="noite"><span>Soir</span></label></div><p class="nota" id="nota-cor">Les couleurs suivent l’horloge de votre ordinateur et changent peu à peu au fil de la journée.</p></fieldset>
-    <fieldset><legend>Rythme : à quelle fréquence il vous appelle</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Doux</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Équilibré</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Intense</span></label><label><input type="radio" name="ritmo" value="foco25"><span>Focus de 25 minutes</span></label><label><input type="radio" name="ritmo" value="pomodoro"><span>Pomodoro classique</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
+    <fieldset><legend>Rythme : à quelle fréquence il vous appelle</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Doux</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Équilibré</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Intense</span></label><label><input type="radio" name="ritmo" value="foco25"><span>Concentration de 25</span></label><label><input type="radio" name="ritmo" value="pomodoro"><span>Pomodoro classique</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
     <div class="campo"><label for="sugestao">Votre propre suggestion pour la pause</label><input id="sugestao" type="text" maxlength="32" autocomplete="off" value="Regardez au loin"></div>
-    <p>Vous pouvez aussi régler chaque intervalle, choisir le son et garder seulement les rappels que vous voulez. Envie d’aide pour vous arrêter le soir ? Activez l’heure du coucher : au moment choisi, Boo a sommeil et insiste pour que vous alliez vous reposer.</p>
+    <p>Vous pouvez aussi régler chaque intervalle, choisir le son et décider si la pause courte assombrit seulement l’écran ou le couvre. Envie d’aide pour vous arrêter le soir ? Activez l’heure du coucher : au moment choisi, Boo a sommeil et insiste pour que vous alliez vous reposer.</p>
   </div>
   <div class="previa" aria-hidden="true">
     <canvas id="membrana-previa"></canvas>
@@ -239,15 +222,6 @@
   </div>
 </section>
 
-<section class="video" id="video" data-hora="18.8">
-  <h2>Une journée entière en une minute et demie</h2>
-  <video controls preload="none" playsinline poster="/midia/demo-en-capa.jpg" width="1920" height="1080">
-    <source src="/midia/demo-en.mp4" type="video/mp4">
-    Votre navigateur ne peut pas lire cette vidéo. <a href="/midia/demo-en.mp4">Télécharger le fichier</a>.
-  </video>
-  <p class="nota-video">La vidéo est en anglais et montre la version Mac.</p>
-</section>
-
 <section class="baixar" id="baixar" data-hora="19.6">
   <div class="chamada">
     <h2>Emmenez Boo chez vous</h2>
@@ -265,7 +239,7 @@
       </div>
     <p class="baixou" role="status" hidden>Le fichier est là ? <a href="#primeira-vez">Voir comment l’ouvrir la première fois</a></p>
     <p class="requisitos" id="requisitos">Pour macOS 14 ou plus récent, avec puce Apple ou Intel.</p>
-    <p class="requisitos">Gratuit pendant la bêta. Il peut y avoir des bugs. Quand une nouvelle version sort, l’app la télécharge et vous prévient.</p>
+    <p class="requisitos">Version <span data-versao>0.8.0</span>. Quand une nouvelle sort, l’app la télécharge et vous prévient.</p>
   </div>
   <canvas class="fantasma" data-fantasma="baixar" aria-hidden="true"></canvas>
 </section>
@@ -304,7 +278,7 @@
     <li>
       <div class="desenho" aria-hidden="true"><img src="/midia/icone.png" alt="" width="76" height="76"></div>
       <h3>Ouvrez le fichier</h3>
-      <p>Double-cliquez sur le fichier BooBreak.exe téléchargé.</p>
+      <p>Double-cliquez sur le fichier BooBreak.exe téléchargé. Si Edge signale qu’il est rarement téléchargé, ouvrez les trois points à côté du fichier et choisissez de le conserver.</p>
     </li>
     <li>
       <div class="desenho" aria-hidden="true"><div class="dialogo"><b>Windows a protégé votre ordinateur</b><u>Informations complémentaires</u></div></div>
@@ -318,10 +292,10 @@
     </li>
   </ol>
   <details><summary>En savoir plus sur Windows</summary>
-  <p>Après la première ouverture, vous pouvez supprimer le fichier téléchargé.</p>
+  <p>Après la première ouverture, vous pouvez supprimer le fichier téléchargé. La première ouverture peut prendre une dizaine de secondes.</p>
   <p>Vous ne trouvez pas Boo ? Cliquez sur la petite flèche près de l’horloge et faites glisser l’icône sur la barre des tâches.</p>
   <p>Sur certains ordinateurs Windows 11, une protection appelée Smart App Control bloque l’app sans proposer de l’ouvrir. BooBreak n’y fonctionne pas encore, et nous ne conseillons pas de désactiver cette protection pour lui.</p>
-  <p>Pas encore testé sur les ordinateurs avec puce ARM.</p>
+  <p>Testé sur Windows 11. Pas encore testé sur Windows 10 ni sur les ordinateurs avec puce ARM.</p>
   </details>
   </div>
   <div class="passos" data-passos="linux" hidden>
@@ -347,10 +321,22 @@
   <p>Après la première ouverture, vous pouvez supprimer le fichier téléchargé.</p>
   <p>Sur GNOME, l’icône a besoin de l’extension AppIndicator. Sans elle, l’icône n’apparaît pas, et vous accédez aux réglages en rouvrant l’app.</p>
   <p>Si votre système utilise Wayland, BooBreak a besoin de XWayland. Si le fichier ne s’ouvre pas parce que FUSE manque, lancez ceci dans un terminal, dans son dossier : <code>./BooBreak.AppImage --appimage-extract-and-run</code></p>
-  <p>Testé sur Arch Linux et Ubuntu. Pas encore testé sur KDE ou Fedora. Sur Wayland, sauf Hyprland, les raccourcis clavier se créent dans les réglages du système (les réglages de l’app expliquent comment), et les statistiques n’affichent pas le temps par app.</p>
-  <p>La pause légère demande Wayland ou un compositeur. Le décompte à côté du curseur demande X11 avec un compositeur. La liste des apps que Boo n’interrompt jamais fonctionne sur X11 et Hyprland.</p>
+  <p>Testé sur Arch Linux et Ubuntu, dans des machines virtuelles. Pas encore testé sur KDE ou Fedora. Sur Wayland, sauf Hyprland, les raccourcis clavier se créent dans les réglages du système (les réglages de l’app expliquent comment), et les statistiques n’affichent pas le temps par app.</p>
+  <p>La pause légère demande Wayland ou un compositeur. Le décompte à côté du curseur demande X11 avec un compositeur. La liste des apps que Boo n’interrompt jamais fonctionne sur X11 et Hyprland. Sous Wayland, sauf sur GNOME et Hyprland, il peut ne pas remarquer une présentation ou un jeu en plein écran.</p>
   <p>Le mode compagnon fonctionne sur GNOME, sur Hyprland et sur X11 avec les effets visuels activés.</p>
   </details>
+  </div>
+</section>
+<section class="duvidas" id="duvidas" data-hora="19.95">
+  <div>
+    <h2>Des questions ?</h2>
+    <p>BooBreak est créé par Wolfgang Neves. <a class="quem" href="https://wolfneves.dev/en">Voir le portfolio (en anglais)</a></p>
+  </div>
+  <div class="respostas">
+    <details><summary>Pourquoi mon ordinateur me demande-t-il d’autoriser l’app ?</summary><p>Parce que BooBreak est récent et qu’Apple et Microsoft ne l’ont pas encore vérifié. Vous l’autorisez une seule fois. Téléchargez-la toujours depuis ce site, qui mène à la page officielle sur GitHub. Si votre ordinateur refuse de l’ouvrir, ne désactivez pas la protection juste pour BooBreak.</p></details>
+    <details><summary>Faudra-t-il payer plus tard ?</summary><p>Aujourd’hui, l’app est gratuite et ne demande pas de carte. S’il y a un jour une version payante, les personnes qui utilisent la bêta ne paieront pas ce qu’elles ont déjà.</p></details>
+    <details><summary>Puis-je perdre mes statistiques ?</summary><p>Elles restent sur votre ordinateur, pas chez nous, et elles sont toujours là après une mise à jour.</p></details>
+    <details><summary>Qu’est-ce que l’app envoie ?</summary><p>Rien de ce que vous faites. Elle se connecte seulement à GitHub pour chercher et télécharger les nouvelles versions, et vous pouvez désactiver cela. <a href="/fr/confidentialite/">Lire la page de confidentialité</a>.</p></details>
   </div>
 </section>
 </main>
@@ -398,7 +384,6 @@
  "voltar": "Revenir à la page",
  "pular": "Passer",
  "copiado": "Lien copié",
- "cena": "Relire la présentation avant jeudi et choisir les images qui manquent encore. L’introduction est trop longue : couper la deuxième partie et aller droit à l’exemple.",
  "demo": "Juste ce paragraphe et j’arrête, promis",
  "ritmos": {"suave": "toutes les 40 min", "equilibrado": "toutes les 20 min", "intenso": "toutes les 15 min", "foco25": "toutes les 25 min", "pomodoro": "toutes les 25 min"},
  "segue": "Les couleurs suivent l’horloge de votre ordinateur et changent peu à peu : ciel clair le matin, sauge et sable l’après-midi, ambre et prune le soir. Il est {h} chez vous, donc l’app utilise en ce moment les couleurs {parte}.",
@@ -406,7 +391,9 @@
  "partes": {"manha": "du matin", "tarde": "de l’après-midi", "noite": "du soir"},
  "visitas": [["Coucou ! L’app fait ça", "postura"], ["Clignez lentement", "piscar"], ["Allez, on se redresse", "postura"]],
  "enviar": "Envoyer à mon ordinateur", "onde": "Mac, Windows et Linux",
- "requisitos": {"mac": "Pour macOS 14 ou plus récent, avec puce Apple ou Intel.", "windows": "Pour Windows 10 ou 11 en 64 bits (x64), environ 76 Mo.", "linux": "Pour Linux en 64 bits (x86_64), environ 42 Mo."},
+ "beta": {"mac": "Téléchargement immédiat. Bêta gratuite. La première fois, le Mac vous demande d’autoriser l’app.", "windows": "Téléchargement immédiat. Bêta gratuite. La première fois, le navigateur ou Windows peut demander une confirmation.", "linux": "Téléchargement immédiat. Bêta gratuite.", "celular": "Bêta gratuite pour Mac, Windows et Linux."},
+ "motivo": {"mac": "Apple n’a pas encore vérifié BooBreak, et le Mac le signale à chaque fois que c’est le cas. Vous l’autorisez une seule fois, dans les Réglages.", "windows": "BooBreak est récent et n’a pas encore le certificat que Windows vérifie. C’est ce que dit l’avertissement. Dans Edge, choisissez de conserver le fichier."},
+ "requisitos": {"mac": "Pour macOS 14 ou plus récent, avec puce Apple ou Intel.", "windows": "Pour Windows 10 ou 11 en 64 bits (x64), environ 56 Mo.", "linux": "Pour Linux en 64 bits (x86_64), environ 16 Mo."},
  "humores": {"cansado": "Boo a sommeil", "sereno": "Boo est calme", "animado": "Boo est plein d’énergie"},
  "pulos": ["Plus aucune pause à passer aujourd’hui", "Encore 1 pause à passer aujourd’hui", "Encore {n} pauses à passer aujourd’hui"],
  "urgente": "C’est urgent", "pularBotao": "Passer",

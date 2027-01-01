@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/midia/favicon-toque.png">
 <link rel="stylesheet" href="/blog/blog.css">
 <script src="/blog/blog.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebPage", "name": "Privacy in BooBreak", "url": "https://boobreak.pages.dev/privacy/", "inLanguage": "en", "dateModified": "2026-12-31", "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebPage", "name": "Privacy in BooBreak", "url": "https://boobreak.pages.dev/privacy/", "inLanguage": "en", "dateModified": "2027-01-01", "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
 </head>
 <body class="manha">
 <header>
@@ -37,14 +37,16 @@
 <main>
 <article>
 <h1>Privacy in BooBreak</h1>
-<p class="data">Updated <time datetime="2026-12-31">December 31, 2026</time></p>
+<p class="data">Updated <time datetime="2027-01-01">January 1, 2027</time></p>
 <p class="resposta">BooBreak doesn’t send anyone what you do on your computer. Your preferences and statistics are stored on it. The app has no ads and no tools that track how you use it, and it only goes online to check for new versions and download them.</p>
 
 <h2>What is stored on your computer</h2>
 <ul>
-<li><b>Preferences:</b> break times, sounds, shortcuts, which reminders are on and your other choices.</li>
+<li><b>Preferences:</b> break times, sounds, shortcuts, which reminders are on and your other choices. Also the day you saw the welcome and which tips have already appeared, so they don’t come back.</li>
 <li><b>Your day:</b> breaks taken and skipped, glasses of water and Boo’s mood.</li>
 <li><b>Statistics:</b> totals from previous days and your time in front of the screen, with the name of each app you used. On some Linux systems, such as Ubuntu with GNOME, the app can’t tell which app is in front, so it keeps only the total.</li>
+<li><b>Error log, on Windows and Linux:</b> the date, the app version and what went wrong. It can include folder paths, which sometimes contain your username. It only leaves your computer if you send it to someone.</li>
+<li><b>Safety copies, on Windows and Linux:</b> the previous version of your preferences and statistics, in case a file gets damaged.</li>
 </ul>
 <p>Statistics are kept until you delete them. They are ordinary files inside your computer account, so anyone who can get into your account can open them. We have no access to them and don’t share them with anyone.</p>
 
@@ -67,10 +69,10 @@
 <p>If you used the version from this site before, opening the Store version removes the old copy of the app, so you don’t end up with two Boos, and keeps using the same preferences and statistics. In that case they stay in <code>%LOCALAPPDATA%\BooBreak</code> and may remain there after you uninstall. You can delete that folder yourself.</p>
 
 <h2>How to see, change and delete your data</h2>
-<p>You change preferences inside the app. Statistics are shown there too, and the option to delete everything, in Preferences, erases them. To leave nothing behind, quit the app, delete BooBreak and then delete these folders and files:</p>
+<p>You change preferences inside the app. Statistics are shown there too, and the option to delete everything, in Preferences, erases them, including their safety copy. To leave nothing behind, quit the app, delete BooBreak and then delete these folders and files:</p>
 <ul>
 <li><b>Mac:</b> <code>~/Library/Application Support/local.pausas</code>, <code>~/Library/Preferences/local.pausas.plist</code>, <code>~/Library/Caches/local.pausas</code> and the items starting with <code>local.pausas</code> in <code>~/Library/HTTPStorages</code></li>
-<li><b>Windows:</b> <code>%LOCALAPPDATA%\BooBreak</code></li>
+<li><b>Windows:</b> <code>%LOCALAPPDATA%\BooBreak</code> and <code>%TEMP%\.net\BooBreak</code></li>
 <li><b>Linux:</b> <code>~/.config/boobreak</code> and <code>~/.local/share/boobreak</code></li>
 </ul>
 
