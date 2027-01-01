@@ -18,7 +18,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 SITE = RAIZ / 'site'
 ORIGEM = 'https://boobreak.pages.dev'   # se o site ganhar domínio próprio, troque aqui, nas três páginas iniciais e em robots.txt
 ORDEM = ['regra', 'programar', 'apps', 'pet']
-INICIO_ATUALIZADO = '2026-12-31'        # data da última mudança de texto nas páginas iniciais
+INICIO_ATUALIZADO = '2027-01-01'        # data da última mudança de texto nas páginas iniciais
 MESES = {'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(),
          'en': 'January February March April May June July August September October November December'.split(),
          'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()}

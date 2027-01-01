@@ -37,7 +37,7 @@
   <a class="marca" href="#inicio">BooBreak</a>
   <nav aria-label="Seções">
     <a href="#como">Como é</a>
-    <a href="#video">Vídeo</a>
+    <a href="#duvidas">Dúvidas</a>
     <a href="#baixar">Baixar</a>
   </nav>
   <button class="icone-da-barra" type="button" data-pausa>
@@ -63,7 +63,7 @@
       <div class="dupla">
       <a class="botao mac" href="https://github.com/loboganng/BooBreak-downloads/releases/latest/download/BooBreak.dmg" download>
         <svg viewBox="0 0 40 36" aria-hidden="true"><defs><clipPath id="t1"><rect x="4" y="4" width="32" height="20" rx="2"/></clipPath></defs><rect class="fundo" x="2.5" y="2.5" width="35" height="23" rx="3.5"/><path d="M15 33h10M20 26v7"/><g clip-path="url(#t1)"><g class="espia"><path class="corpo" d="M12.5 28V16a7.5 7.5 0 0 1 15 0v12Z"/><path class="olhos" d="M15.6 16.5q1.2 1.5 2.4 0M22 16.5q1.2 1.5 2.4 0"/></g></g></svg>
-        <span><span class="acao">Baixar</span><span class="so-leitor"> para <span class="para">Mac</span></span></span>
+        <span><span class="acao">Conheça o Boo</span><span class="so-leitor"> (baixar para <span class="para">Mac</span>)</span></span>
       </a>
       <button class="qual" type="button" aria-expanded="false" aria-controls="sistemas1" aria-label="Escolher o sistema"><svg class="maca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><svg class="seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button>
       <div class="sistemas" id="sistemas1" hidden>
@@ -73,49 +73,33 @@
       </div>
       </div>
       <button class="botao leve" type="button" data-pausa>Testar aqui por 20 segundos</button>
-      <p class="gratis">Grátis, versão <span data-versao>0.7.0</span></p>
+      <div class="gratis"><span id="beta">Baixa na hora. Versão beta, grátis. Na primeira vez, o Mac pede que você libere o app.</span> <details class="porque"><summary>Por quê?</summary><div><p id="motivo">A Apple ainda não verificou o BooBreak, e o Mac avisa sempre que isso acontece. Você libera uma vez só, nos Ajustes.</p><a href="#primeira-vez">Ver o passo a passo</a></div></details></div>
       <p class="baixou" role="status" hidden>Baixou? <a href="#primeira-vez">Veja como abrir pela primeira vez</a></p>
     </div>
   </div>
 </section>
 
-<section class="cena" id="como" data-hora="10.4">
-  <div class="presa">
-    <h2 class="so-leitor">Como é uma pausa</h2>
-    <div class="tela" aria-hidden="true">
-      <div class="mini-barra"><b>Notas</b><span>Arquivo</span><span>Editar</span><span class="fim"><svg viewBox="0 0 18 18"><path d="M2.5 14.2V8.4a6.5 6.5 0 0 1 13 0v5.8c0 2.4-3.6 2.4-4.33.3-.7 2.1-3.63 2.1-4.34 0-.73 2.1-4.33 2.1-4.33-.3Z"/><path d="M5.1 9.3q1 1.3 2 0M10.9 9.3q1 1.3 2 0"/></svg><i id="mini-falta">3m</i></span><span>10:24</span></div>
-      <div class="janela">
-        <div class="sinais"><i></i><i></i><i></i></div>
-        <strong>Planos da semana</strong>
-        <p id="digitado"></p>
-      </div>
-      <div class="aviso" id="aviso">
-        <canvas data-fantasma="aviso"></canvas>
-        <div><b>0:18</b><small>Pausa curta, 20 s</small>
-          <div class="opcoes"><span>Começar agora</span><span>+5 min</span><span>Pular</span></div></div>
-      </div>
-      <div class="pausa-mini" id="pausa-mini">
-        <canvas id="membrana-mini"></canvas>
-        <canvas data-fantasma="mini"></canvas>
-        <b>Olhe para longe</b>
-        <small id="mini-conta">0:20</small>
-      </div>
-    </div>
-    <ol class="legendas">
-      <li>Você está no meio de alguma coisa.</li>
-      <li>Vinte segundos antes, ele avisa. Você começa, adia ou pula.</li>
-      <li>A tela descansa, e você também.</li>
-      <li>Vinte segundos depois, tudo volta como estava.</li>
-    </ol>
+<section class="clipe" id="como" data-hora="10.4">
+  <h2>O app em dez segundos</h2>
+  <div class="quadro">
+    <video id="clipe" muted loop playsinline preload="none" poster="/midia/trecho-capa.jpg" width="1228" height="690" aria-describedby="legendas"><source src="/midia/trecho.webm" type="video/webm"><source src="/midia/trecho.mp4" type="video/mp4"></video>
+    <button type="button" id="parar" aria-label="Pausar o vídeo" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pausar" d="M6.500 4.500v11M13.500 4.500v11"/><path class="tocar" d="M7 4.500v11l9-5.500Z"/></svg></button>
   </div>
+  <ol class="legendas" id="legendas">
+    <li>Antes da pausa, o Boo avisa.</li>
+    <li>Se você está digitando, ele espera.</li>
+    <li>Aí a tela escurece, e você olha para longe.</li>
+    <li>Vinte segundos depois, você volta ao trabalho.</li>
+  </ol>
+  <p class="nota-video"><a href="/midia/demo.mp4" id="inteiro">Ver o vídeo inteiro, com som (1 min 30)</a>. Cenas da versão para Mac.</p>
 </section>
 
 <section class="beneficios" id="beneficios" data-hora="13.4">
-  <h2>Uma coisa a menos para lembrar</h2>
+  <h2>Por que o Boo, e não um timer?</h2>
   <ul>
-    <li><canvas data-fantasma="b1" aria-hidden="true"></canvas><h3>Seus olhos saem um pouco da tela</h3><p>São 20 segundos a cada 20 minutos, só olhando para longe.</p></li>
-    <li><canvas data-fantasma="b2" aria-hidden="true"></canvas><h3>Seu raciocínio chega ao fim</h3><p>Ele avisa antes, espera a frase e não aparece durante uma chamada.</p></li>
-    <li><canvas data-fantasma="b3" aria-hidden="true"></canvas><h3>O resto fica por conta do Boo</h3><p>Piscar, beber água, endireitar as costas: ele lembra, você só faz.</p></li>
+    <li><canvas data-fantasma="b1" aria-hidden="true"></canvas><h3>Ele deixa você terminar a frase</h3><p>O timer toca no meio da ideia. O Boo avisa antes e, se você está digitando, ele espera.</p></li>
+    <li><canvas data-fantasma="b2" aria-hidden="true"></canvas><h3>Ele sabe quando não aparecer</h3><p>Em chamada, filme, apresentação ou jogo em tela cheia, nada aparece. A pausa vem depois.</p></li>
+    <li><canvas data-fantasma="b3" aria-hidden="true"></canvas><h3>Ele cuida do resto</h3><p>Água, postura, piscar, hora de dormir. O timer só conta minutos.</p></li>
   </ul>
 </section>
 
@@ -123,7 +107,6 @@
   <div class="texto">
     <h2>Ele espera você terminar a frase</h2>
     <p>Escreva alguma coisa e pare por três segundos. No app é assim: se a hora chegar no meio de uma ideia, a pausa aguarda.</p>
-    <p>Em chamada, filme, apresentação ou jogo em tela cheia, nada aparece. A pausa volta depois.</p>
   </div>
   <div class="teste" id="teste">
     <div class="sinais" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -190,7 +173,7 @@
   <div class="texto">
     <h2>Deixe o Boo morar na sua tela</h2>
     <p>Ligue o modo pet e ele fica no cantinho: passeia, cochila e dá os recados de água, postura e piscar. Você arrasta o Boo para onde quiser e faz carinho passando o cursor nele.</p>
-    <p>O modo pet vem desligado. Você liga em Preferências, Lembretes. Funciona no Mac, no Windows e no Linux. As exceções, por enquanto, são KDE e Sway com Wayland.</p>
+    <p>O modo pet vem desligado. Você liga nas Preferências do app. Funciona no Mac, no Windows e no Linux. No Linux com Wayland, por enquanto, só no GNOME e no Hyprland.</p>
   </div>
   <div class="monitor" aria-hidden="true">
     <div class="folha"><i></i><i></i><i></i><i></i></div>
@@ -204,7 +187,7 @@
     <fieldset><legend>Cores da pausa (mudam esta página também)</legend><div class="opcao cores"><label><input type="radio" name="cor" value="horario" checked><span>Acompanhar o horário</span></label><label><input type="radio" name="cor" value="manha"><span>Manhã</span></label><label><input type="radio" name="cor" value="tarde"><span>Tarde</span></label><label><input type="radio" name="cor" value="noite"><span>Noite</span></label></div><p class="nota" id="nota-cor">As cores seguem o relógio do computador e mudam aos poucos ao longo do dia.</p></fieldset>
     <fieldset><legend>Ritmo: de quanto em quanto tempo ele chama</legend><div class="opcao"><label><input type="radio" name="ritmo" value="suave"><span>Suave</span></label><label><input type="radio" name="ritmo" value="equilibrado" checked><span>Equilibrado</span></label><label><input type="radio" name="ritmo" value="intenso"><span>Intenso</span></label><label><input type="radio" name="ritmo" value="foco25"><span>Foco de 25</span></label><label><input type="radio" name="ritmo" value="pomodoro"><span>Pomodoro clássico</span></label></div><div class="regua" id="regua" aria-hidden="true"></div><p class="nota curta" id="nota-ritmo" role="status"></p></fieldset>
     <div class="campo"><label for="sugestao">Sua própria sugestão para a pausa</label><input id="sugestao" type="text" maxlength="32" autocomplete="off" value="Olhe para longe"></div>
-    <p>Você também ajusta cada tempo, escolhe o som e liga só os lembretes que quiser. Quer ajuda para parar à noite? Ligue a Hora de dormir: no horário que você escolher, o Boo fica com sono e insiste para você ir descansar.</p>
+    <p>Você também ajusta cada tempo, escolhe o som e decide se a pausa curta só escurece a tela ou cobre tudo. Quer ajuda para parar à noite? Ligue a Hora de dormir: no horário que você escolher, o Boo fica com sono e insiste para você ir descansar.</p>
   </div>
   <div class="previa" aria-hidden="true">
     <canvas id="membrana-previa"></canvas>
@@ -239,15 +222,6 @@
   </div>
 </section>
 
-<section class="video" id="video" data-hora="18.8">
-  <h2>Um dia inteiro em um minuto e meio</h2>
-  <video controls preload="none" playsinline poster="/midia/demo-capa.jpg" width="1920" height="1080">
-    <source src="/midia/demo.mp4" type="video/mp4">
-    Seu navegador não abre este vídeo. <a href="/midia/demo.mp4">Baixe o arquivo</a>.
-  </video>
-  <p class="nota-video">As cenas são da versão para Mac.</p>
-</section>
-
 <section class="baixar" id="baixar" data-hora="19.6">
   <div class="chamada">
     <h2>Leve o Boo para casa</h2>
@@ -265,7 +239,7 @@
       </div>
     <p class="baixou" role="status" hidden>Baixou? <a href="#primeira-vez">Veja como abrir pela primeira vez</a></p>
     <p class="requisitos" id="requisitos">Para macOS 14 ou mais novo, com chip Apple ou Intel.</p>
-    <p class="requisitos">Grátis durante a beta. Pode ter bugs. Quando sai uma versão nova, ele baixa sozinho e avisa você.</p>
+    <p class="requisitos">Versão <span data-versao>0.8.0</span>. Quando sai uma nova, ele baixa sozinho e avisa você.</p>
   </div>
   <canvas class="fantasma" data-fantasma="baixar" aria-hidden="true"></canvas>
 </section>
@@ -304,7 +278,7 @@
     <li>
       <div class="desenho" aria-hidden="true"><img src="/midia/icone.png" alt="" width="76" height="76"></div>
       <h3>Abra o arquivo</h3>
-      <p>Dê dois cliques no BooBreak.exe que você baixou.</p>
+      <p>Dê dois cliques no BooBreak.exe que você baixou. Se o Edge disser que ele não é muito baixado, abra os três pontinhos ao lado do arquivo e escolha manter.</p>
     </li>
     <li>
       <div class="desenho" aria-hidden="true"><div class="dialogo"><b>O Windows protegeu o computador</b><u>Mais informações</u></div></div>
@@ -318,10 +292,10 @@
     </li>
   </ol>
   <details><summary>Mais sobre o Windows</summary>
-  <p>Depois da primeira abertura, você pode apagar o arquivo baixado.</p>
+  <p>Depois da primeira abertura, você pode apagar o arquivo baixado. Essa primeira abertura pode levar uns dez segundos.</p>
   <p>Se não encontrar o Boo, clique na setinha ao lado do relógio e arraste o ícone para a barra.</p>
   <p>Em alguns computadores com Windows 11, uma proteção chamada Smart App Control bloqueia o app sem dar a opção de abrir. Nesse caso o BooBreak ainda não funciona, e a gente não recomenda desligar a proteção por causa dele.</p>
-  <p>Em computadores com chip ARM ainda não foi testado.</p>
+  <p>Testado no Windows 11. No Windows 10 e em computadores com chip ARM ainda não foi testado.</p>
   </details>
   </div>
   <div class="passos" data-passos="linux" hidden>
@@ -347,10 +321,22 @@
   <p>Depois da primeira abertura, você pode apagar o arquivo baixado.</p>
   <p>No GNOME, o ícone na barra depende da extensão AppIndicator. Sem ela o ícone não aparece, e você chega às preferências abrindo o app de novo.</p>
   <p>Se o seu sistema usa Wayland, o BooBreak precisa do XWayland. Se o arquivo não abrir por falta do FUSE, rode no terminal, na pasta dele: <code>./BooBreak.AppImage --appimage-extract-and-run</code></p>
-  <p>Testado no Arch Linux e no Ubuntu. No KDE e no Fedora ainda não foi testado. No Wayland, fora do Hyprland, você cria os atalhos de teclado nas configurações do sistema (as preferências do app mostram como), e as estatísticas não mostram o tempo por aplicativo.</p>
-  <p>A pausa leve precisa do Wayland ou de um compositor. A contagem ao lado do cursor precisa do X11 com compositor. A lista de apps que o Boo nunca interrompe funciona no X11 e no Hyprland.</p>
+  <p>Testado no Arch Linux e no Ubuntu, em máquinas virtuais. No KDE e no Fedora ainda não foi testado. No Wayland, fora do Hyprland, você cria os atalhos de teclado nas configurações do sistema (as preferências do app mostram como), e as estatísticas não mostram o tempo por aplicativo.</p>
+  <p>A pausa leve precisa do Wayland ou de um compositor. A contagem ao lado do cursor precisa do X11 com compositor. A lista de apps que o Boo nunca interrompe funciona no X11 e no Hyprland. No Wayland, fora do GNOME e do Hyprland, ele pode não perceber uma apresentação ou um jogo em tela cheia.</p>
   <p>O modo pet funciona no GNOME, no Hyprland e no X11 com efeitos visuais ligados.</p>
   </details>
+  </div>
+</section>
+<section class="duvidas" id="duvidas" data-hora="19.95">
+  <div>
+    <h2>Ficou alguma dúvida?</h2>
+    <p>Quem faz o BooBreak é Wolfgang Neves. <a class="quem" href="https://wolfneves.dev/">Veja o portfólio</a></p>
+  </div>
+  <div class="respostas">
+    <details><summary>Por que o computador pede para liberar?</summary><p>Porque o BooBreak é novo, e a Apple e a Microsoft ainda não conferiram o app. Você libera uma vez só. Baixe sempre por este site, que leva à página oficial no GitHub. Se o seu computador não deixar abrir, não desligue a proteção só por causa do BooBreak.</p></details>
+    <details><summary>Vou ter que pagar depois?</summary><p>Hoje o BooBreak é grátis e não pede cartão. Se um dia houver uma versão paga, quem usa a beta não vai pagar pelo que já tem.</p></details>
+    <details><summary>Posso perder minhas estatísticas?</summary><p>Elas ficam no seu computador, e não com a gente, e continuam lá quando o app se atualiza.</p></details>
+    <details><summary>O que o app envia?</summary><p>Nada do que você faz. Ele só se conecta ao GitHub para procurar e baixar versões novas, e você pode desligar isso. <a href="/pt/privacidade/">Leia a página de privacidade</a>.</p></details>
   </div>
 </section>
 </main>
@@ -398,7 +384,6 @@
  "voltar": "Voltar para a página",
  "pular": "Pular",
  "copiado": "Endereço copiado",
- "cena": "Revisar a apresentação antes de quinta e separar as imagens que ainda faltam. A abertura está longa demais: dá para cortar o segundo bloco e ir direto ao exemplo.",
  "demo": "Só mais este parágrafo e eu paro, prometo",
  "ritmos": {"suave": "a cada 40 min", "equilibrado": "a cada 20 min", "intenso": "a cada 15 min", "foco25": "a cada 25 min", "pomodoro": "a cada 25 min"},
  "segue": "As cores seguem o relógio do computador e mudam aos poucos: céu claro de manhã, sálvia e areia à tarde, âmbar e ameixa à noite. No seu relógio agora ({h}), o app usa o fundo da {parte}.",
@@ -406,7 +391,9 @@
  "partes": {"manha": "manhã", "tarde": "tarde", "noite": "noite"},
  "visitas": [["Oi! No app é assim", "postura"], ["Pisque devagar", "piscar"], ["Ei, senta direito", "postura"]],
  "enviar": "Enviar para o computador", "onde": "Mac, Windows e Linux",
- "requisitos": {"mac": "Para macOS 14 ou mais novo, com chip Apple ou Intel.", "windows": "Para Windows 10 ou 11 de 64 bits (x64), cerca de 76 MB.", "linux": "Para Linux de 64 bits (x86_64), cerca de 42 MB."},
+ "beta": {"mac": "Baixa na hora. Versão beta, grátis. Na primeira vez, o Mac pede que você libere o app.", "windows": "Baixa na hora. Versão beta, grátis. Na primeira vez, o navegador ou o Windows pode pedir confirmação.", "linux": "Baixa na hora. Versão beta, grátis.", "celular": "Versão beta, grátis, para Mac, Windows e Linux."},
+ "motivo": {"mac": "A Apple ainda não verificou o BooBreak, e o Mac avisa sempre que isso acontece. Você libera uma vez só, nos Ajustes.", "windows": "O BooBreak é novo e ainda não tem o certificado que o Windows confere. O aviso fala disso. No Edge, escolha manter o arquivo."},
+ "requisitos": {"mac": "Para macOS 14 ou mais novo, com chip Apple ou Intel.", "windows": "Para Windows 10 ou 11 de 64 bits (x64), cerca de 56 MB.", "linux": "Para Linux de 64 bits (x86_64), cerca de 16 MB."},
  "humores": {"cansado": "O Boo está com soninho", "sereno": "O Boo está tranquilo", "animado": "O Boo está cheio de energia"},
  "pulos": ["Os pulos de hoje acabaram", "1 pulo sobrando hoje", "{n} pulos sobrando hoje"],
  "urgente": "É urgente", "pularBotao": "Pular",

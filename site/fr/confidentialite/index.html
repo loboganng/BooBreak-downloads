@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/midia/favicon-toque.png">
 <link rel="stylesheet" href="/blog/blog.css">
 <script src="/blog/blog.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebPage", "name": "La confidentialité dans BooBreak", "url": "https://boobreak.pages.dev/fr/confidentialite/", "inLanguage": "fr", "dateModified": "2026-12-31", "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boobreak.pages.dev/#marca", "name": "BooBreak", "url": "https://boobreak.pages.dev/", "logo": "https://boobreak.pages.dev/midia/icone.png"}, {"@type": "WebPage", "name": "La confidentialité dans BooBreak", "url": "https://boobreak.pages.dev/fr/confidentialite/", "inLanguage": "fr", "dateModified": "2027-01-01", "publisher": {"@id": "https://boobreak.pages.dev/#marca"}}]}</script>
 </head>
 <body class="manha">
 <header>
@@ -37,14 +37,16 @@
 <main>
 <article>
 <h1>La confidentialité dans BooBreak</h1>
-<p class="data">Mis à jour le <time datetime="2026-12-31">31 décembre 2026</time></p>
+<p class="data">Mis à jour le <time datetime="2027-01-01">1er janvier 2027</time></p>
 <p class="resposta">BooBreak n’envoie à personne ce que vous faites sur votre ordinateur. Vos préférences et vos statistiques y restent enregistrées. L’application ne contient ni publicité ni outil qui suit votre utilisation, et elle ne se connecte à Internet que pour chercher et télécharger de nouvelles versions.</p>
 
 <h2>Ce qui est enregistré sur votre ordinateur</h2>
 <ul>
-<li><b>Vos préférences :</b> la durée des pauses, les sons, les raccourcis, les rappels activés et vos autres choix.</li>
+<li><b>Vos préférences :</b> la durée des pauses, les sons, les raccourcis, les rappels activés et vos autres choix. Aussi le jour où vous avez vu l’accueil et les astuces déjà affichées, pour ne pas les répéter.</li>
 <li><b>Votre journée :</b> les pauses faites et passées, les verres d’eau et l’humeur de Boo.</li>
 <li><b>Vos statistiques :</b> les totaux des jours précédents et le temps passé devant l’écran, avec le nom de chaque application utilisée. Sur certains systèmes Linux, comme Ubuntu avec GNOME, l’application ne peut pas savoir quel programme est au premier plan et ne garde que le total.</li>
+<li><b>Journal d’erreurs, sur Windows et Linux :</b> la date, la version de l’application et ce qui s’est mal passé. Il peut contenir des chemins de dossiers, qui comportent parfois votre nom d’utilisateur. Il ne quitte votre ordinateur que si vous l’envoyez à quelqu’un.</li>
+<li><b>Copies de sécurité, sur Windows et Linux :</b> la version précédente de vos préférences et statistiques, au cas où un fichier serait endommagé.</li>
 </ul>
 <p>Les statistiques sont conservées jusqu’à ce que vous les effaciez. Ce sont des fichiers ordinaires, dans votre compte utilisateur : toute personne qui peut ouvrir votre compte peut les lire. Nous n’y avons pas accès et nous ne les partageons avec personne.</p>
 
@@ -67,10 +69,10 @@
 <p>Si vous utilisiez déjà la version de ce site, celle du Store supprime l’ancienne copie de l’application à l’ouverture, pour éviter d’avoir deux Boo, et garde les mêmes préférences et statistiques. Dans ce cas, elles restent dans <code>%LOCALAPPDATA%\BooBreak</code> et peuvent y demeurer après la désinstallation. Vous pouvez supprimer ce dossier vous-même.</p>
 
 <h2>Comment voir, modifier et effacer vos données</h2>
-<p>Les préférences se modifient dans l’application. Les statistiques y sont affichées aussi, et l’option pour tout effacer, dans les préférences, les supprime. Pour ne rien laisser, quittez l’application, supprimez BooBreak, puis supprimez ces dossiers et fichiers :</p>
+<p>Les préférences se modifient dans l’application. Les statistiques y sont affichées aussi, et l’option pour tout effacer, dans les préférences, les supprime, y compris leur copie de sécurité. Pour ne rien laisser, quittez l’application, supprimez BooBreak, puis supprimez ces dossiers et fichiers :</p>
 <ul>
 <li><b>Mac :</b> <code>~/Library/Application Support/local.pausas</code>, <code>~/Library/Preferences/local.pausas.plist</code>, <code>~/Library/Caches/local.pausas</code> et les éléments qui commencent par <code>local.pausas</code> dans <code>~/Library/HTTPStorages</code></li>
-<li><b>Windows :</b> <code>%LOCALAPPDATA%\BooBreak</code></li>
+<li><b>Windows :</b> <code>%LOCALAPPDATA%\BooBreak</code> et <code>%TEMP%\.net\BooBreak</code></li>
 <li><b>Linux :</b> <code>~/.config/boobreak</code> et <code>~/.local/share/boobreak</code></li>
 </ul>
 
