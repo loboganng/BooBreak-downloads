@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/midia/*",
+    "/blog/img/*",
+    "/*.css",
+    "/*.js",
+    "/google207884f417c4d65c*",
+    "/b90c6c8f4cde908c350a707bd0501eb3.txt"
+  ]
+}

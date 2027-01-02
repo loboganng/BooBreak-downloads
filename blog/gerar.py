@@ -16,7 +16,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = RAIZ / 'site'
-ORIGEM = 'https://boobreak.pages.dev'   # se o site ganhar domínio próprio, troque aqui, nas três páginas iniciais e em robots.txt
+ORIGEM = 'https://boobreak.com'   # também nas três páginas iniciais e em robots.txt; desvio do endereço antigo em functions/_middleware.js
 ORDEM = ['regra', 'programar', 'apps', 'pet']
 INICIO_ATUALIZADO = '2027-01-01'        # data da última mudança de texto nas páginas iniciais
 MESES = {'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(),

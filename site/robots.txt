@@ -3,4 +3,4 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-Sitemap: https://boobreak.pages.dev/sitemap.xml
+Sitemap: https://boobreak.com/sitemap.xml
